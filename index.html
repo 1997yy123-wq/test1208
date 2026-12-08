@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="按乘用车、商用车、两轮车与非道路板块，追踪中国市场主机厂、供应商、客户项目、产品技术和法规动态。" />
+  <meta name="theme-color" content="#f5f8fc" />
+  <title>China Atuo Market Monthly Update</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300;400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+  <style>
+    :root { --ink:#06142e; --muted:#55667f; --subtle:#9aa8bd; --paper:#f5f8fc; --surface:#fff; --control:#f1f5fb; --line:#dde5f0; --violet:#0a4da6; --lavender:#bfd6f6; --orchid:#3f8de8; --coral:#ddf545; --dash:#9fb3d1; --blue-100:#d0e1f8; --blue-200:#bfd6f6; --blue-300:#8dbaf0; --blue-400:#5c9be6; --blue-500:#2f74d0; --lime:#ddf545; }
+    * { box-sizing:border-box; }
+    body { background:var(--paper); color:var(--ink); font-family:'Funnel Display','Noto Sans SC',sans-serif; }
+    .mono { font-family:'Funnel Display','Noto Sans SC',sans-serif; }
+    .hidden { display:none !important; }
+    .view-hidden { display:none !important; }
+    .side-nav { position:fixed; z-index:40; left:0; top:68px; bottom:0; width:190px; padding:24px 14px; background:#fff; border-right:1px dashed var(--dash); }
+    .side-nav a { display:flex; align-items:center; gap:10px; min-height:44px; padding:0 12px; margin-bottom:6px; border-radius:8px; font-size:13px; font-weight:600; color:#55667f; text-decoration:none; }
+    .side-nav a.active,.side-nav a:hover { color:#0a4da6; background:#eaf2fc; }
+    @media(min-width:1100px){body.has-side-nav header,body.has-side-nav main,body.has-side-nav footer{margin-left:190px!important} body.has-side-nav header>div,body.has-side-nav footer>div,body.has-side-nav main{max-width:1440px}}
+    @media(max-width:1099px){.side-nav{position:sticky;top:0;bottom:auto;width:100%;height:auto;display:flex;padding:8px 16px;border-right:0;border-bottom:1px solid var(--line);gap:6px}.side-nav a{margin:0;white-space:nowrap}.side-nav .nav-label{display:none}}
+    .tab { border-color:var(--line) !important; background:#fff; color:var(--muted); font-weight:600; }
+    .tab:hover { border-color:#8dbaf0 !important; color:#0a4da6; }
+    .tab.active { background:var(--violet); color:#fff; border-color:var(--violet) !important; }
+    .topic-chip.active { background:#eaf2fc; color:#0a4da6; border-color:#8dbaf0; }
+    .news-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+    .news-card { min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:24px 28px; box-shadow:none; animation:rise .2s ease both; transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease; }
+    .news-card:hover { border-color:#8dbaf0; box-shadow:none; transform:translateY(-1px); }
+    .news-title { font-size:20px; line-height:1.5; font-weight:500; letter-spacing:-.025em; }
+    .news-summary { max-width:78ch; font-size:15px; line-height:1.8; color:#55667f; }
+    .news-meta { color:#9aa8bd; font-size:12px; line-height:1.6; }
+    .news-source { display:inline-flex; align-items:center; gap:8px; min-height:44px; border-top:1px solid var(--line); padding-top:10px; font-size:12px; font-weight:600; }
+    .feed-aside { background:transparent; border:0; border-top:1px solid var(--line); border-radius:0; box-shadow:none; }
+    .source-link { color:#0a4da6; }
+    .source-link:hover { color:#082a62; }
+    .toolbar { background:rgba(255,255,255,.94); border-color:var(--line); }
+    .search-input { border-color:var(--line); }
+    .search-input:focus { border-color:var(--violet); }
+    .note-card { background:#fff; border:1px solid var(--line); border-radius:20px; box-shadow:none; }
+    .month-select { border:1px solid var(--line); background:#fff; border-radius:12px; min-height:44px; }
+    .metric-cell { border-right:1px solid var(--line); padding:16px 20px; }
+    .metric-cell:last-child { border-right:0; }
+    .kpi-board { background:var(--surface); border:1px solid var(--line); border-radius:20px; padding:20px 24px 14px; }
+    .kpi-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px; border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .kpi-head .kpi-title { font-size:14px; font-weight:700; letter-spacing:-.01em; color:var(--ink); }
+    .kpi-head .kpi-meta { font-size:10px; color:var(--subtle); }
+    .kpi-group { padding:14px 0 6px; border-bottom:1px dashed var(--line); }
+    .kpi-group:last-of-type { border-bottom:0; padding-bottom:4px; }
+    .kpi-group-title { display:flex; align-items:baseline; gap:8px; font-size:12px; font-weight:700; color:var(--violet); margin-bottom:10px; }
+    .kpi-group-title .en { color:var(--subtle); font-weight:600; font-size:9px; letter-spacing:.14em; text-transform:uppercase; }
+    .kpi-cells { display:grid; grid-template-columns:repeat(auto-fit,minmax(148px,1fr)); gap:12px 20px; }
+    .kpi-name { font-size:10px; font-weight:600; color:var(--muted); letter-spacing:.02em; }
+    .kpi-value { font-size:22px; font-weight:400; letter-spacing:-.03em; color:var(--ink); line-height:1.15; margin-top:4px; }
+    .kpi-value .unit { font-size:11px; color:var(--subtle); margin-left:2px; font-weight:500; }
+    .kpi-yoy { font-size:11px; font-weight:600; margin-top:3px; letter-spacing:.01em; }
+    .kpi-yoy.up { color:#16834a; }
+    #kpiBoard { margin:0 0 18px; }
+    #kpiBoard .kpi-board { background:transparent; border:0; border-radius:0; padding:0; }
+    #kpiBoard .kpi-head { margin-bottom:12px; }
+    #kpiBoard .kpi-groups { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; }
+    #kpiBoard .kpi-group { min-width:0; padding:16px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    #kpiBoard .kpi-group-title { justify-content:space-between; margin-bottom:12px; }
+    #kpiBoard .kpi-sections { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    #kpiBoard .kpi-cells { grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:14px 12px; }
+    #kpiBoard .kpi-cell { min-width:0; }
+    #kpiBoard .kpi-value { font-size:19px; }
+    #kpiBoard .kpi-subgroup-title { margin-bottom:9px; color:var(--muted); font-size:10px; font-weight:700; }
+    #kpiBoard .kpi-note { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+    @media(max-width:1150px){#kpiBoard .kpi-sections{grid-template-columns:1fr}}
+    @media(max-width:640px){#kpiBoard .kpi-group{padding:14px}}
+    .kpi-yoy.down { color:#c8453a; }
+    .kpi-note { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; font-size:10px; line-height:1.7; color:var(--subtle); }
+    .masthead-mark { background:#ddf545; color:#06142e; border-radius:3px; }
+    .tab, .topic-chip, input, select { min-height:44px; }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline:2px solid var(--violet); outline-offset:2px; }
+    @media (max-width: 640px) { .news-card { padding:18px 16px; } .news-title { font-size:18px; } .news-summary { font-size:15px; } .metric-cell { padding:12px 14px; } }
+    @keyframes rise { from { opacity:0; transform:translateY(4px) } to { opacity:1; transform:translateY(0) } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; } }
+
+    :root { --welcome-bg:#06142e; --welcome-fg:#fff; --welcome-pad-x:clamp(20px,6.95vw,120px) }
+    html,body { min-height:100%; }
+    body.welcome-open { height:100%; overflow:hidden; background:var(--welcome-bg); color:var(--welcome-fg); font-family:'Funnel Display','Noto Sans SC',sans-serif; -webkit-font-smoothing:antialiased }
+    .welcome-hero { position:relative; width:100%; height:100vh; height:100svh; min-height:520px; overflow:hidden; background:linear-gradient(165deg,#020b1e 0%,#0a4da6 38%,#3f8de8 68%,#f5f8fc 100%); color:#fff; font-family:'Funnel Display','Noto Sans SC',sans-serif }
+    #scene { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none }
+    #scene.dragging { cursor:grabbing }
+    .welcome-ui { position:absolute; inset:0; pointer-events:none; z-index:2 }
+    .welcome-ui a,.welcome-ui button { pointer-events:auto }
+    .welcome-ui .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+    .welcome-nav { position:absolute; top:clamp(24px,4.7vh,40px); left:var(--welcome-pad-x); right:var(--welcome-pad-x); display:flex; align-items:center; justify-content:space-between }
+    .welcome-logo { display:flex; align-items:center; gap:8px; color:#fff; text-decoration:none; font-size:15px; letter-spacing:-.01em }
+    .welcome-logo-mark { width:20px; height:20px; background:#ddf545; border-radius:3px }
+    .welcome-logo b { font-weight:500 }.welcome-logo span { font-weight:400 }
+    .welcome-nav-links { display:flex; gap:clamp(20px,4.1vw,60px); list-style:none; margin:0; padding:0 }
+    .welcome-nav-links a { color:#fff; text-decoration:none; font-size:15px; font-weight:500; position:relative; cursor:pointer }
+    .welcome-nav-links a::after { content:''; position:absolute; left:0; right:0; bottom:-4px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:right; transition:transform .35s ease }
+    .welcome-nav-links a:hover::after { transform:scaleX(1); transform-origin:left }
+    .welcome-arrows { position:absolute; top:18.9%; left:76.7%; display:flex; gap:32px; transform:translate(-19px,-50%) }
+    .welcome-arrow { width:38px; height:38px; border-radius:50%; border:2.5px solid #fff; background:transparent; color:#fff; display:grid; place-items:center; cursor:pointer; transition:background .25s,color .25s }
+    .welcome-arrow svg { width:18px; height:18px }.welcome-arrow:hover { background:#fff; color:#06142e }
+    .welcome-dots { position:absolute; right:calc(var(--welcome-pad-x) - 7px); top:49.4%; transform:translateY(-50%); display:flex; flex-direction:column; gap:33px }
+    .welcome-dot { width:14px; height:14px; border-radius:50%; border:2px solid #fff; background:transparent; cursor:pointer; transition:background .25s }
+    .welcome-dot.active { background:#ddf545; border-color:#ddf545 }
+    .welcome-tagline { position:absolute; left:var(--welcome-pad-x); bottom:clamp(40px,7.5vh,70px); margin:0; color:#06142e; font-size:clamp(24px,2.65vw,44px); line-height:1.2; font-weight:300; letter-spacing:-.01em }
+    .welcome-tagline strong { font-weight:500; display:block }
+    .welcome-cta-row { position:absolute; left:45.6%; right:-1vw; top:88.7%; transform:translateY(-50%); display:flex; align-items:center }
+    .welcome-cta { flex:none; padding:0 15px; height:48px; display:inline-flex; align-items:center; border:1.5px solid #ddf545; border-radius:6px; background:#ddf545; color:#06142e; font-size:14px; font-weight:500; text-decoration:none; cursor:pointer; transition:background .25s,color .25s }
+    .welcome-cta:hover { background:#06142e; border-color:#06142e; color:#fff }
+    .welcome-cta-line { flex:1; height:1.5px; background:#9fb3d1; min-width:40px }
+    .welcome-count { flex:none; font-size:clamp(140px,19.8vw,360px); font-weight:400; line-height:1; letter-spacing:-.02em; color:transparent; -webkit-text-stroke:1.5px rgba(6,20,46,.8); transform:translateY(6%); user-select:none }
+    .welcome-loader { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); color:#fff; font-size:12px; letter-spacing:.2em; text-transform:uppercase; opacity:.6; transition:opacity .6s }
+    .welcome-loader.done { opacity:0; pointer-events:none }
+    .dashboard-hidden { display:none !important }
+    /* Native hash navigation keeps the welcome-to-dashboard routes usable if a script or WebGL import fails. */
+    body:not(.dashboard-open):has(#newsView:target) #hero, body:not(.dashboard-open):has(#marketDataView:target) #hero, body:not(.dashboard-open):has(#productAnalysisView:target) #hero, body:not(.dashboard-open):has(#productCompetitionView:target) #hero { display:none !important; }
+    body:not(.dashboard-open):has(#newsView:target) #dashboardShell, body:not(.dashboard-open):has(#marketDataView:target) #dashboardShell, body:not(.dashboard-open):has(#productAnalysisView:target) #dashboardShell, body:not(.dashboard-open):has(#productCompetitionView:target) #dashboardShell { display:block !important; }
+    body:not(.dashboard-open):has(#newsView:target) #newsHero, body:not(.dashboard-open):has(#newsView:target) #newsView, body:not(.dashboard-open):has(#newsView:target) #newsFeed { display:block !important; }
+    body:not(.dashboard-open):has(#newsView:target) #marketDataView { display:none !important; }
+    body:not(.dashboard-open):has(#marketDataView:target) #newsHero, body:not(.dashboard-open):has(#marketDataView:target) .toolbar, body:not(.dashboard-open):has(#marketDataView:target) #newsFeed { display:none !important; }
+    body:not(.dashboard-open):has(#marketDataView:target) #marketDataView { display:block !important; }
+    body:not(.dashboard-open):has(#productAnalysisView:target) #newsHero, body:not(.dashboard-open):has(#productAnalysisView:target) .toolbar, body:not(.dashboard-open):has(#productAnalysisView:target) #newsFeed, body:not(.dashboard-open):has(#productAnalysisView:target) #marketDataView { display:none !important; }
+    body:not(.dashboard-open):has(#productAnalysisView:target) #productAnalysisView { display:block !important; }
+    body:not(.dashboard-open):has(#productCompetitionView:target) #newsHero, body:not(.dashboard-open):has(#productCompetitionView:target) .toolbar, body:not(.dashboard-open):has(#productCompetitionView:target) #newsFeed, body:not(.dashboard-open):has(#productCompetitionView:target) #marketDataView, body:not(.dashboard-open):has(#productCompetitionView:target) #productAnalysisView { display:none !important; }
+    body:not(.dashboard-open):has(#productCompetitionView:target) #productCompetitionView { display:block !important; }
+    body:not(.dashboard-open):has(#hero:target) #dashboardShell { display:none !important; }
+    body:not(.dashboard-open):has(#newsView:target),body:not(.dashboard-open):has(#marketDataView:target),body:not(.dashboard-open):has(#productAnalysisView:target),body:not(.dashboard-open):has(#productCompetitionView:target) { height:auto!important; min-height:100vh; overflow-x:hidden!important; overflow-y:auto!important; background:var(--paper)!important; color:var(--ink)!important; }
+
+    body.dashboard-open { height:auto; overflow-x:hidden; overflow-y:auto; background:var(--paper); color:var(--ink); font-family:'Funnel Display','Noto Sans SC',sans-serif }
+    @media (max-width:900px),(max-aspect-ratio:1/1) {
+      .welcome-arrows { left:auto; right:var(--welcome-pad-x); top:15%; transform:translateY(-50%); gap:14px }
+      .welcome-tagline { bottom:clamp(150px,20vh,220px) }
+      .welcome-cta-row { left:var(--welcome-pad-x); right:-3vw; top:auto; bottom:24px; transform:none }
+      .welcome-count { font-size:clamp(120px,22vw,200px) }
+    }
+    @media (max-width:640px) {
+      .welcome-nav-links { gap:16px }.welcome-nav-links a,.welcome-logo { font-size:13px }
+      .welcome-dots { gap:20px; right:16px }.welcome-dot { width:10px; height:10px }
+      .welcome-cta-row { right:-8vw }.welcome-count { font-size:120px }
+    }
+    @media (max-width:420px) { .welcome-nav-links li:nth-child(2) { display:none } }
+    @media (prefers-reduced-motion:reduce) { .welcome-nav-links a::after,.welcome-arrow,.welcome-dot,.welcome-cta { transition:none } }
+
+    /* Unified market dashboard visual system */
+    :root { --ink:#06142e; --muted:#55667f; --subtle:#8999af; --paper:#f5f8fc; --surface:#fff; --control:#f1f5fb; --line:#dde5f0; --blue:#0a4da6; --blue-soft:#eaf2fc; --dash:#9fb3d1; }
+    .welcome-hero { isolation:isolate; background:radial-gradient(ellipse at 67% 43%,rgba(92,155,230,.35),transparent 34%),linear-gradient(145deg,#020b1e 0%,#082a62 54%,#0a4da6 100%); }
+    .welcome-hero::after { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,rgba(2,11,30,.28),transparent 28%,transparent 61%,rgba(2,11,30,.48)); }
+    .welcome-ui { z-index:3; }
+    .welcome-nav { top:0; left:0; right:0; height:76px; padding-inline:var(--welcome-pad-x); border-bottom:1px solid rgba(255,255,255,.16); background:rgba(2,11,30,.12); backdrop-filter:blur(12px); }
+    .welcome-logo { font-size:16px; letter-spacing:.01em; }
+    .welcome-logo-mark { width:11px; height:25px; border-radius:2px; background:#ddf545; }
+    .welcome-nav-links { gap:clamp(24px,3vw,44px); }
+    .welcome-nav-links a { font-size:13px; color:rgba(255,255,255,.82); }
+    .welcome-nav-links a:hover { color:#fff; }
+    .welcome-arrows,.welcome-dots,.welcome-cta-line,.welcome-count { display:none !important; }
+    .welcome-tagline { left:var(--welcome-pad-x); bottom:clamp(130px,19vh,190px); max-width:560px; color:#fff; font-size:clamp(36px,5.2vw,68px); line-height:1.16; font-weight:300; letter-spacing:-.045em; text-shadow:0 2px 24px rgba(2,11,30,.2); }
+    .welcome-tagline::before { content:"CHINA MARKET · MONTHLY BRIEF"; display:block; margin-bottom:18px; color:#c1d7f4; font:500 11px/1.2 'Funnel Display','Noto Sans SC',sans-serif; letter-spacing:.2em; }
+    .welcome-tagline strong { display:inline; font-weight:500; color:#fff; }
+    .welcome-cta-row { left:var(--welcome-pad-x); right:auto; top:auto; bottom:clamp(54px,9vh,88px); transform:none; }
+    .welcome-cta { height:48px; padding:0 20px; gap:14px; border:1px solid rgba(255,255,255,.38); border-radius:6px; background:rgba(255,255,255,.96); color:#06142e; font-size:13px; }
+    .welcome-cta::after { content:'↗'; color:#0a4da6; font-size:15px; }
+    .welcome-cta:hover { background:#eaf2fc; color:#06142e; border-color:#fff; }
+    .welcome-loader { color:#dce9f8; font-family:'Noto Sans SC',sans-serif; letter-spacing:.08em; }
+    body.dashboard-open { min-height:100vh; }
+    #dashboardShell { min-height:100vh; }
+    #dashboardShell > header { position:sticky; top:0; z-index:30; background:rgba(255,255,255,.94); backdrop-filter:blur(12px); }
+    #dashboardShell > header > div { height:72px; }
+    .masthead-mark { width:30px!important; height:30px!important; background:#0a4da6; color:#fff; border-radius:4px; }
+    .side-nav { top:72px; width:208px; padding:28px 18px; background:#f5f8fc; border-right:1px solid #dde5f0; }
+    .side-nav a { min-height:46px; padding:0 14px; border-radius:7px; color:#55667f; font-size:13px; transition:background .16s,color .16s; }
+    .side-nav a.active { background:#e5effb; color:#0a4da6; box-shadow:inset 2px 0 #0a4da6; }
+    .side-nav a:hover { background:#eaf2fc; color:#0a4da6; }
+    @media(min-width:1100px){body.has-side-nav header,body.has-side-nav main,body.has-side-nav footer{margin-left:208px!important} body.has-side-nav header>div,body.has-side-nav footer>div,body.has-side-nav main{max-width:1380px}}
+    #dashboardShell > main { padding-bottom:72px; }
+    #newsHero { margin-inline:-1px; background:transparent; border:0; }
+    #newsHero > div { padding-top:48px; padding-bottom:28px; }
+    #newsHero h1 { color:#06142e; font-size:clamp(34px,4vw,46px); letter-spacing:-.04em; }
+    #newsHero p { max-width:720px; font-size:14px; line-height:1.85; color:#55667f; }
+    #newsHero .grid { border-color:#dde5f0; }
+    .metric-cell { padding:18px 20px; }
+    .metric-cell .mono { color:#0a4da6; font-size:27px; font-weight:400; }
+    .toolbar { position:relative; top:auto; z-index:5; margin-inline:0!important; padding:18px 0!important; border:0; border-top:1px solid #dde5f0; border-bottom:1px solid #dde5f0; background:transparent; backdrop-filter:none; }
+    .tab { min-height:38px; border-radius:6px!important; border-color:#dde5f0!important; background:#fff; color:#55667f; font-size:12px; }
+    .tab.active { color:#fff; background:#0a4da6; border-color:#0a4da6!important; }
+    .topic-chip { border-radius:5px!important; }
+    #newsFeed { display:block; padding-top:30px; }
+    #newsFeed > div:first-child { width:100%; }
+    #newsFeed aside { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; padding-top:28px; }
+    .news-grid { gap:12px; }
+    .news-card { border-radius:12px; padding:22px 26px; transition:border-color .18s ease,transform .18s ease; }
+    .news-card:hover { border-color:#8dbaf0; transform:translateY(-2px); }
+    .news-title { color:#06142e; font-size:19px; letter-spacing:-.02em; }
+    .news-summary { max-width:88ch; font-size:14px; line-height:1.85; }
+    .news-source { min-height:36px; padding-top:9px; border-color:#e8edf4; }
+    .note-card { border-radius:12px; }
+    .month-select { border-radius:7px; }
+    #marketDataView { padding-top:44px; }
+    #marketDataView h2 { font-size:30px; letter-spacing:-.035em; }
+    #marketDataView .note-card { border-radius:12px; }
+    #marketTabs .tab { border-radius:6px!important; }
+    .market-page-grid { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:20px; align-items:start; }
+    .market-comments { position:sticky; top:96px; }
+    .market-page-grid.comments-below { grid-template-columns:minmax(0,1fr); }
+    .market-page-grid.comments-below .market-comments { position:static; }
+    .market-comment { border-left:2px solid #9fb3d1; padding-left:14px; }
+    .market-comment strong { color:var(--ink); font-weight:700; }
+    .market-comment + .market-comment { margin-top:18px; }
+    .market-kpi { background:#fff; border:1px solid #dde5f0; border-radius:12px; padding:16px; }
+    .market-data-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    .market-data-table th { position:sticky; top:0; z-index:2; background:#f5f8fc; color:#55667f; font-size:10px; font-weight:600; text-align:right; white-space:nowrap; }
+    .market-data-table th:first-child,.market-data-table td:first-child { text-align:left; }
+    .market-data-table td,.market-data-table th { border-bottom:1px solid #e8edf4; padding:9px 10px; }
+    .market-data-table td { text-align:right; font-size:11px; white-space:nowrap; }
+    .market-data-table tbody tr:hover { background:#f5f8fc; }
+    .oem-market-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+    .brand-logo { display:inline-grid; min-width:30px; height:24px; place-items:center; border-radius:6px; padding:0 5px; color:#fff; font-size:8px; font-weight:800; letter-spacing:-.04em; box-shadow:inset 0 0 0 1px #00000012; }
+    .oem-brand-cell { display:flex; align-items:center; gap:7px; font-weight:650; }
+    .oem-market-table th { background:#f5f8fc; color:#55667f; font-size:9px; font-weight:600; text-align:right; white-space:nowrap; }
+    .oem-market-table th:first-child,.oem-market-table td:first-child { text-align:left; }
+    .oem-market-table td,.oem-market-table th { border-bottom:1px solid #e8edf4; padding:6px 5px; }
+    .oem-market-table td { text-align:right; font-size:9px; white-space:nowrap; }
+    .oem-market-table td small { color:#8999af; font-size:8px; }
+    .oem-market-table small.trend-up { color:#16834a; font-weight:700; }
+    .oem-market-table small.trend-down { color:#c8453a; font-weight:700; }
+    .market-table-wrap { max-height:760px; overflow:auto; border:1px solid #dde5f0; border-radius:10px; }
+    .market-filter { min-height:40px; }
+    .market-oem-table th:nth-child(2),.market-oem-table td:nth-child(2) { text-align:left; }
+    .market-filter.active { background:#0a4da6; color:#fff; border-color:#0a4da6; }
+    .market-forecast td,.market-forecast th { padding:8px 9px; }
+    @media(max-width:1099px){.market-page-grid{grid-template-columns:1fr}.market-comments{position:static}}
+    #dashboardShell footer { background:#fff; }
+    @media(max-width:1099px){.side-nav{background:#fff;padding:8px 14px} .side-nav a.active{box-shadow:none} #newsFeed aside{grid-template-columns:1fr 1fr}}
+    @media(max-width:640px){
+      .welcome-nav { height:64px; }
+      .welcome-nav-links { gap:13px; }
+      .welcome-nav-links a { font-size:11px; }
+      .welcome-tagline { bottom:150px; right:22px; font-size:clamp(35px,10vw,48px); }
+      .welcome-tagline::before { font-size:9px; letter-spacing:.15em; }
+      .welcome-cta-row { bottom:58px; }
+      #newsHero > div { padding:32px 0 24px; }
+      #newsHero h1 { font-size:34px; }
+      .toolbar { overflow:hidden; }
+      #newsFeed aside { grid-template-columns:1fr; }
+      .news-card { padding:18px 17px; border-radius:10px; }
+      .news-title { font-size:18px; }
+      #marketDataView { padding-top:30px; }
+    }
+    /* Kelder-inspired finishing: calm blue instruments, precise type and restrained motion */
+    .welcome-hero { background:radial-gradient(ellipse at 70% 42%,rgba(92,155,230,.38),transparent 35%),linear-gradient(160deg,#020b1e 0%,#0a4da6 48%,#3f8de8 78%,#d0e1f8 120%); }
+    .welcome-hero::after { background:linear-gradient(180deg,rgba(2,11,30,.18),transparent 34%,rgba(2,11,30,.16) 63%,rgba(2,11,30,.62)); }
+    .welcome-logo-mark,.masthead-mark { position:relative; overflow:visible; background:#0a4da6; }
+    .welcome-logo-mark::before,.masthead-mark::before { content:""; position:absolute; width:8px; height:8px; right:-5px; top:1px; background:#fff; border-radius:1px; }
+    .welcome-logo-mark::after,.masthead-mark::after { content:""; position:absolute; width:8px; height:8px; right:-5px; bottom:1px; background:#ddf545; border-radius:1px; }
+    .welcome-cta { background:#ddf545; border-color:#ddf545; color:#06142e; }
+    .welcome-cta:hover { background:#c9df36; border-color:#c9df36; color:#06142e; }
+    .welcome-tagline { font-size:clamp(40px,6vw,78px); letter-spacing:-.055em; }
+    .welcome-tagline::before { color:#c6dcf7; }
+    .news-card,.note-card { border-radius:20px; box-shadow:none; }
+    .news-card { border-color:#dde5f0; }
+    .news-card:hover { border-color:#8dbaf0; box-shadow:none; }
+    .toolbar { border-top:1px dashed #9fb3d1; border-bottom:1px dashed #9fb3d1; }
+    .metric-cell { border-right:1px dashed #9fb3d1; }
+    .metric-cell .mono { font-weight:300; letter-spacing:-.05em; }
+    .product-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-bottom:20px; }
+    .product-summary { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; display:flex; flex-direction:column; gap:8px; }
+    .product-summary span { font-size:11px; color:var(--muted); }
+    .product-summary strong { font-size:23px; font-weight:500; letter-spacing:-.03em; }
+    .product-summary small { font-size:11px; font-weight:500; color:var(--subtle); margin-left:3px; }
+    .product-cards-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    .product-card { min-width:0; overflow:hidden; background:#fff; border:1px solid var(--line); border-radius:18px; }
+    .product-image-wrap { position:relative; height:180px; background:linear-gradient(135deg,#eaf0f9,#dce7f5); overflow:hidden; }
+    .product-image-wrap img { width:100%; height:100%; object-fit:cover; object-position:center 55%; }
+    .product-system-tag { position:absolute; left:14px; bottom:12px; background:rgba(6,20,46,.82); color:#fff; border-radius:6px; padding:6px 9px; font-size:11px; }
+    .product-card-body { padding:17px 18px 15px; }
+    .product-card-title { display:flex; align-items:end; justify-content:space-between; gap:12px; }
+    .product-card-title h3 { margin-top:3px; font-size:17px; font-weight:650; }
+    .product-total { font-size:24px; line-height:1; white-space:nowrap; letter-spacing:-.03em; }
+    .product-total small { margin-left:3px; color:var(--subtle); font-size:11px; }
+    .product-chart-title { margin-top:17px; display:flex; align-items:center; justify-content:space-between; font-size:11px; font-weight:650; }
+    .product-chart-title span { color:var(--subtle); font-size:10px; font-weight:400; }
+    .product-spark { width:100%; height:95px; margin-top:3px; overflow:visible; }
+    .product-top-title { margin-top:8px; }
+    .product-models { display:grid; gap:8px; margin-top:10px; }
+    .product-model-row { display:grid; grid-template-columns:24px minmax(84px,1fr) minmax(40px,1.2fr) 42px; gap:8px; align-items:center; font-size:11px; }
+    .product-rank { color:var(--subtle); font-size:10px; }
+    .product-model-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .product-model-bar { display:block; height:5px; overflow:hidden; border-radius:9px; background:#edf2f8; }
+    .product-model-bar i { display:block; height:100%; border-radius:inherit; background:#0a4da6; }
+    .product-model-row strong { text-align:right; font-size:10px; font-weight:600; white-space:nowrap; }
+    .product-image-credit { display:inline-flex; gap:5px; align-items:center; margin-top:14px; font-size:10px; color:var(--subtle); }
+    .product-image-credit:hover { color:#0a4da6; }
+    .product-data-note { margin-top:16px; padding:12px 14px; border-radius:10px; background:#f5f8fc; color:var(--muted); font-size:11px; line-height:1.7; }
+    @media(max-width:900px){.product-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.product-cards-grid{grid-template-columns:1fr}}
+    @media(max-width:540px){.product-image-wrap{height:155px}.product-card-body{padding:15px 14px}.product-model-row{grid-template-columns:22px minmax(72px,1fr) minmax(32px,.8fr) 38px;gap:6px}}
+    #marketPanel svg rect { transform-box:fill-box; transform-origin:center bottom; animation:chart-rise .65s cubic-bezier(.2,.75,.25,1) both; }
+    #marketPanel svg rect:nth-of-type(3n) { animation-delay:50ms; }
+    #marketPanel svg rect:nth-of-type(4n) { animation-delay:100ms; }
+    #marketPanel svg rect:nth-of-type(5n) { animation-delay:150ms; }
+    #marketPanel svg text { animation:chart-label-in .45s ease both; }
+    .news-card { animation:card-enter .42s cubic-bezier(.2,.75,.25,1) both; }
+    .news-card:nth-child(2n) { animation-delay:65ms; }
+    .news-card:nth-child(3n) { animation-delay:110ms; }
+    .side-nav a,.tab,.topic-chip,.source-link,.welcome-cta { transition-duration:220ms; }
+    @keyframes chart-rise { from { transform:scaleY(.06); opacity:.55; } to { transform:scaleY(1); opacity:1; } }
+    @keyframes chart-label-in { from { opacity:0; } to { opacity:1; } }
+    @keyframes card-enter { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    @media(prefers-reduced-motion:reduce){#marketPanel svg rect,#marketPanel svg text,.news-card{animation:none!important}}
+    /* Motion language adapted from the supplied Kelder reference */
+    .welcome-hero::before { content:""; position:absolute; inset:-8%; z-index:1; pointer-events:none; opacity:.23; background-image:radial-gradient(circle,rgba(226,240,255,.88) .8px,transparent 1.1px); background-size:14px 14px; mask-image:radial-gradient(ellipse at 68% 43%,#000 2%,transparent 62%); animation:halftone-drift 18s ease-in-out infinite alternate; }
+    .welcome-hero::after { animation:hero-bloom 12s ease-in-out infinite alternate; }
+    .hero-flows { position:absolute; inset:0; z-index:0; width:100%; height:100%; pointer-events:none; opacity:.24; }
+    .hero-flows path { fill:none; stroke:rgba(211,230,255,.64); stroke-width:1; stroke-dasharray:4 15; animation:silk-flow 26s linear infinite; }
+    .hero-flows path:nth-child(2) { stroke:#8dbaf0; stroke-dasharray:2 19; animation-duration:34s; animation-direction:reverse; }
+    .hero-flows path:nth-child(3) { stroke:rgba(255,255,255,.38); stroke-dasharray:1 24; animation-duration:42s; }
+    body.motion-started .welcome-nav { animation:rise-in .75s cubic-bezier(.2,.72,.22,1) both; }
+    body.motion-started .welcome-tagline { animation:rise-in .9s .12s cubic-bezier(.2,.72,.22,1) both; }
+    body.motion-started .welcome-cta-row { animation:rise-in .75s .24s cubic-bezier(.2,.72,.22,1) both; }
+    .scroll-reveal { opacity:0; transform:translateY(16px); transition:opacity .7s ease,transform .7s cubic-bezier(.2,.72,.22,1); }
+    .scroll-reveal.is-visible { opacity:1; transform:translateY(0); }
+    .news-card { animation:none; }
+    .view-arrive { animation:view-arrive .55s cubic-bezier(.2,.72,.22,1) both; }
+    .intro-cover { position:fixed; inset:0; z-index:100; display:grid; place-items:center; background:linear-gradient(155deg,#020b1e 0%,#0a4da6 56%,#3f8de8 100%); color:#fff; transition:opacity .65s ease,visibility .65s ease; }
+    .intro-cover.is-leaving { opacity:0; visibility:hidden; }
+    .intro-inner { display:grid; justify-items:center; gap:16px; }
+    .intro-mark { position:relative; width:42px; height:54px; border-radius:3px; background:#0a4da6; transform-origin:bottom; animation:mark-build .65s cubic-bezier(.2,.72,.22,1) both; }
+    .intro-mark::before,.intro-mark::after { content:""; position:absolute; width:18px; height:18px; right:-12px; border-radius:2px; animation:mark-split .65s .12s cubic-bezier(.2,.72,.22,1) both; }
+    .intro-mark::before { top:2px; background:#fff; }
+    .intro-mark::after { bottom:2px; background:#ddf545; animation-delay:.22s; }
+    .intro-title { margin:0; font-size:13px; font-weight:400; letter-spacing:.08em; color:#dce9f8; animation:label-in .55s .2s both; }
+    .intro-rule { width:190px; height:1px; background:rgba(255,255,255,.2); overflow:hidden; }
+    .intro-rule::after { content:""; display:block; height:100%; width:40%; background:#ddf545; animation:rule-sweep .7s .1s ease-in-out both; }
+    .cursor-trail { position:fixed; inset:0; z-index:80; pointer-events:none; overflow:hidden; }
+    .cursor-trail i { position:absolute; display:block; width:7px; height:7px; border-radius:50%; background:rgba(221,245,69,.72); box-shadow:0 0 12px rgba(221,245,69,.2); transform:translate(-50%,-50%); }
+    .cursor-trail i:nth-child(2){width:5px;height:5px;opacity:.58}.cursor-trail i:nth-child(3){width:4px;height:4px;opacity:.42}.cursor-trail i:nth-child(4){width:3px;height:3px;opacity:.28}.cursor-trail i:nth-child(5){width:2px;height:2px;opacity:.18}
+    @keyframes rise-in { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes view-arrive { from { opacity:.4; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes halftone-drift { from { transform:translate3d(-.6%,0,0); opacity:.14; } to { transform:translate3d(.6%,-1%,0); opacity:.26; } }
+    @keyframes hero-bloom { from { filter:brightness(.96); } to { filter:brightness(1.06); } }
+    @keyframes silk-flow { to { stroke-dashoffset:-380; } }
+    @keyframes mark-build { from { transform:scaleY(.08); opacity:.4; } to { transform:scaleY(1); opacity:1; } }
+    @keyframes mark-split { from { transform:translateX(-10px); opacity:0; } to { transform:translateX(0); opacity:1; } }
+    @keyframes label-in { from { opacity:0; transform:translateY(5px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes rule-sweep { from { transform:translateX(-110%); } to { transform:translateX(260%); } }
+    @media(prefers-reduced-motion:reduce){.welcome-hero::before,.welcome-hero::after,.hero-flows path,.welcome-nav,.welcome-tagline,.welcome-cta-row,.scroll-reveal,.intro-mark,.intro-mark::before,.intro-mark::after,.intro-title,.intro-rule::after,.view-arrive{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.intro-cover{display:none!important}}
+    @media(max-width:767px){.cursor-trail{display:none}}
+  </style>
+</head>
+<body class="welcome-open">
+  <div class="intro-cover" id="introCover" aria-label="正在载入月度市场看板">
+    <div class="intro-inner"><i class="intro-mark" aria-hidden="true"></i><p class="intro-title">CHINA ATUO MARKET MONTHLY UPDATE</p><span class="intro-rule" aria-hidden="true"></span></div>
+  </div>
+  <section class="welcome-hero" id="hero" aria-label="中国市场情报看板欢迎页">
+    <svg class="hero-flows" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true"><path d="M-80 690 C180 610 235 780 468 694 S775 558 975 635 1230 756 1530 590"/><path d="M-70 738 C170 654 248 820 478 738 S778 605 980 680 1230 802 1520 638"/><path d="M-90 784 C168 704 260 858 496 782 S790 651 990 724 1250 845 1530 682"/></svg>
+    <canvas id="scene" aria-label="Rotatable glass cube. Drag to rotate."></canvas>
+    <div class="welcome-ui">
+      <h1 class="sr-only">China Atuo Market Monthly Update</h1>
+      <header class="welcome-nav">
+        <a href="#hero" class="welcome-logo" data-welcome-home><i class="welcome-logo-mark" aria-hidden="true"></i><b>China Atuo</b><span>Market Monthly Update</span></a>
+        <ul class="welcome-nav-links"><li><a href="#hero" data-welcome-home>首页</a></li><li><a href="#newsView" data-enter-news>市场情报</a></li><li><a href="#marketDataView" data-enter-market>市场数据</a></li></ul>
+      </header>
+      <div class="welcome-arrows" aria-label="Rotate cube"><button class="welcome-arrow" id="prev" aria-label="Rotate left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button class="welcome-arrow" id="next" aria-label="Rotate right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <nav class="welcome-dots" aria-label="Slide navigation"><button class="welcome-dot" aria-label="Slide 1"></button><button class="welcome-dot active" aria-label="Slide 2"></button><button class="welcome-dot" aria-label="Slide 3"></button></nav>
+      <p class="welcome-tagline">China Atuo<br>Market Monthly <strong>Update</strong></p>
+      <div class="welcome-cta-row"><a href="#newsView" class="welcome-cta" id="exploreNow">进入看板</a><span class="welcome-cta-line"></span><span class="welcome-count" aria-hidden="true">04</span></div>
+      <div class="welcome-loader" id="loader" role="status">正在载入看板</div>
+    </div>
+  </section>
+  <div id="dashboardShell" class="dashboard-hidden">
+  <header class="border-b border-[#dde5f0] bg-white">
+    <div class="mx-auto flex h-[68px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <a href="#top" class="flex items-center gap-3" aria-label="中国市场情报看板首页">
+        <span class="masthead-mark grid h-8 w-8 place-items-center text-sm font-bold">M</span>
+        <span><span class="block text-[13px] font-semibold tracking-[-.01em]">China Atuo Market Monthly Update</span><span class="block text-[10px] tracking-[.08em] text-[#9aa8bd]">市场情报 · 市场数据</span></span>
+      </a>
+      <div class="flex items-center gap-3 text-[11px] text-[#9aa8bd]"><button id="returnWelcome" class="rounded-md border border-[#dde5f0] px-3 py-2 text-[11px] text-[#55667f] hover:bg-[#f1f5fb]">欢迎页</button><span class="hidden sm:inline">更新至</span><span class="h-1.5 w-1.5 rounded-full bg-[#0a4da6]"></span><span class="mono">2026.12.07</span></div>
+    </div>
+  </header>
+
+  <nav class="side-nav" aria-label="看板板块">
+    <a href="#newsView" id="navNews" class="active"><i class="fa fa-newspaper-o"></i><span class="nav-label">市场情报</span></a>
+    <a href="#marketDataView" id="navMarketData"><i class="fa fa-bar-chart"></i><span class="nav-label">市场数据</span></a>
+    <a href="#productAnalysisView" id="navProductAnalysis"><i class="fa fa-cube"></i><span class="nav-label">新产品分析</span></a>
+    <a href="#productCompetitionView" id="navProductCompetition"><i class="fa fa-trophy"></i><span class="nav-label">产品竞争态势</span></a>
+  </nav>
+  <main id="top" class="mx-auto max-w-[1440px] px-5 pb-20 sm:px-8 lg:px-12">
+    <section id="newsHero" class="border-b border-[#dde5f0] bg-white">
+      <div class="mx-auto max-w-[1440px] px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:px-12">
+        <div class="flex flex-wrap items-start justify-between gap-6">
+          <div class="max-w-3xl">
+            <div class="mb-3 flex items-center gap-2 text-[10px] font-medium uppercase tracking-[.18em] text-[#0a4da6]"><span class="h-px w-5 bg-[#0a4da6]"></span>CHINA MARKET · MONTHLY BRIEF</div>
+            <h1 class="text-[34px] font-semibold leading-tight tracking-[-.045em] sm:text-[48px]">月度市场情报</h1>
+            <p class="mt-3 max-w-2xl text-[13px] leading-6 tracking-[.01em] text-[#55667f] sm:text-sm">按板块和细分系统跟踪中国市场公开动态，覆盖主机厂、供应商、竞争对手、客户项目、产品技术、法规与市场数据。每条均附来源，并区分发布日期与事件时间。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="newsView" class="toolbar sticky top-0 z-20 -mx-5 border-b px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12" aria-label="情报筛选">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div class="flex gap-2 overflow-x-auto pb-1" role="group" aria-label="业务板块">
+          <button class="tab active shrink-0 rounded-full border px-4 py-2 text-xs transition" data-category="all">全部 <span class="tab-count ml-1 opacity-60">—</span></button>
+          <button class="tab shrink-0 rounded-full border px-4 py-2 text-xs transition" data-category="LV">乘用车 LV <span class="tab-count ml-1 opacity-60">—</span></button>
+          <button class="tab shrink-0 rounded-full border px-4 py-2 text-xs transition" data-category="MHCV">商用车 MHCV <span class="tab-count ml-1 opacity-60">—</span></button>
+          <button class="tab shrink-0 rounded-full border px-4 py-2 text-xs transition" data-category="2Wheeler">两轮车 2W <span class="tab-count ml-1 opacity-60">—</span></button>
+          <button class="tab shrink-0 rounded-full border px-4 py-2 text-xs transition" data-category="Off-road">非道路 <span class="tab-count ml-1 opacity-60">—</span></button>
+        </div>
+        <label class="relative block lg:w-64"><i class="fa fa-search absolute left-3 top-1/2 -translate-y-1/2 text-xs text-[#9aa8bd]"></i><input id="searchInput" type="search" placeholder="搜企业、技术或关键词" class="search-input w-full rounded-lg border bg-white py-2.5 pl-9 pr-3 text-sm outline-none transition placeholder:text-[#9aa8bd]" /></label>
+      </div>
+      <div id="topicRow" class="mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="主题筛选"></div>
+    </section>
+
+    <section id="newsFeed" class="grid gap-8 pt-8 lg:grid-cols-[minmax(0,1fr)_260px]">
+      <div>
+        <div class="mb-5 flex items-end justify-between border-b border-[#dde5f0] pb-3"><div><p class="mono text-[10px] uppercase tracking-[.18em] text-[#9aa8bd]">INTELLIGENCE FEED</p><h2 id="resultHeading" class="mt-1 text-xl font-semibold tracking-tight">2026年11月 · 全部动态</h2></div><span id="resultCount" class="mono text-xs text-[#9aa8bd]">正在汇总</span></div>
+        <div id="newsGrid" class="news-grid"></div>
+        <div id="emptyState" class="hidden border border-dashed border-[#9fb3d1] bg-white px-6 py-14 text-center"><i class="fa fa-filter text-xl text-[#9aa8bd]"></i><p class="mt-3 text-sm font-semibold">没有匹配的情报</p><p class="mt-1 text-xs text-[#9aa8bd]">试试切换板块或修改关键词。</p></div>
+        <p class="mt-5 text-[11px] leading-5 text-[#55667f]">注：本页收录本月检索到的代表性公开信息，不代表行业全量。统计类信息注明统计期，发布时间与事件发生时间可能不同。</p>
+      </div>
+      <aside class="space-y-4 lg:pt-[3.2rem]">
+        <div class="note-card p-5"><div class="flex items-center justify-between"><span class="text-[10px] font-semibold uppercase tracking-[.18em] text-[#9aa8bd]">阅读说明</span><i class="fa fa-info-circle text-[#0a4da6]"></i></div><p class="mt-4 text-sm font-semibold leading-6">客观信息汇总<br>包含竞品与供应链动态</p><p class="mt-2 text-xs leading-5 text-[#55667f]">纳入在华布局的跨国主机厂和供应商。日期按公开信息发布日期标注；事件时间另行注明。点击来源查看原文。</p><div class="mt-5 border-t border-[#dde5f0] pt-4"><span class="text-[10px] uppercase tracking-widest text-[#9aa8bd]">当前周期</span><div class="mono mt-1 text-lg">2026 / 11</div></div></div>
+        <div class="rounded-xl border border-[#dde5f0] bg-white p-5"><p class="text-[10px] font-bold uppercase tracking-[.18em] text-[#55667f]">板块说明</p><dl class="mt-4 space-y-3 text-xs"><div><dt class="font-extrabold">LV</dt><dd class="mt-0.5 text-[#55667f]">乘用车：动力、传动、电气化、智驾与底盘车身</dd></div><div class="border-t border-[#dde5f0] pt-3"><dt class="font-extrabold">MHCV</dt><dd class="mt-0.5 text-[#55667f]">中重型商用车：发动机法规、传动、EEA、智驾与底盘</dd></div><div class="border-t border-[#dde5f0] pt-3"><dt class="font-extrabold">2Wheeler</dt><dd class="mt-0.5 text-[#55667f]">两轮车：电气化、技术、客户、法规与市场</dd></div><div class="border-t border-[#dde5f0] pt-3"><dt class="font-extrabold">Off-road</dt><dd class="mt-0.5 text-[#55667f]">非道路：动力排放、电动智能、设备客户与市场</dd></div></dl></div>
+        <div class="note-card p-4"><div class="flex gap-3"><span class="mt-0.5 text-[#0a4da6]"><i class="fa fa-link"></i></span><p class="text-[11px] leading-5 text-[#55667f]">来源以政府、行业组织、企业公告及主流媒体为主。原文可能更新或调整，信息以来源页面为准。</p></div></div>
+      </aside>
+    </section>
+    <section id="marketDataView" class="view-hidden mx-auto max-w-[1440px] pt-8 pb-12" aria-label="市场数据">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[#dde5f0] pb-4">
+        <div><p class="mono text-[10px] uppercase tracking-[.18em] text-[#9aa8bd]">INTERNAL MARKET DATA</p><h2 class="mt-1 text-2xl font-semibold">中国汽车市场数据</h2><p id="marketPeriod" class="mt-2 text-xs text-[#55667f]"></p></div>
+      </div>
+      <div id="marketTabs" class="mb-5 grid grid-cols-2 gap-2 sm:grid-cols-4" role="tablist" aria-label="市场数据模块"><button class="tab active rounded-lg border px-4 py-3 text-sm font-semibold" role="tab" aria-selected="true" data-market="total">Overall</button><button class="tab rounded-lg border px-4 py-3 text-sm font-semibold" role="tab" aria-selected="false" data-market="LV">LV</button><button class="tab rounded-lg border px-4 py-3 text-sm font-semibold" role="tab" aria-selected="false" data-market="MHCV">MHCV</button><button class="tab rounded-lg border px-4 py-3 text-sm font-semibold" role="tab" aria-selected="false" data-market="oem">OEM</button></div>
+      <div class="market-page-grid"><div id="marketPanel" class="space-y-5"></div><aside id="marketComments" class="market-comments note-card p-5" aria-live="polite"></aside></div>
+      <p class="mt-4 border-t border-[#dde5f0] pt-4 text-[11px] leading-5 text-[#55667f]">口径：市场数据由看板维护时读取目录中的当月 CAAM Excel 更新。产量取 Pro&Sales 中 C_Pro./Sales=Pro.；Domestic*=Production−Export，不等同于国内销量。LV/MHCV 按既定分类字段汇总；OEM 按 C/I、Key Account 与动力源分类。</p>
+    </section>
+    <section id="productAnalysisView" class="view-hidden mx-auto max-w-[1440px] pt-8 pb-12" aria-label="新产品分析">
+      <div class="mb-6 border-b border-[#dde5f0] pb-4">
+        <p class="mono text-[10px] uppercase tracking-[.18em] text-[#9aa8bd]">NEW PRODUCT ANALYSIS</p>
+        <h2 class="mt-1 text-2xl font-semibold">新产品分析</h2>
+        <p class="mt-2 max-w-3xl text-sm leading-6 text-[#55667f]">UWB、后轮转向、空气悬架与线控制动的车型装配规模、月度节奏及重点车型。</p>
+      </div>
+      <div id="productAnalysisContent" aria-live="polite"></div>
+    </section>
+    <section id="productCompetitionView" class="view-hidden mx-auto max-w-[1440px] pt-8 pb-12" aria-label="产品竞争态势"><div id="productCompetitionContent"></div></section>
+  </main>
+  <footer class="border-t border-[#dde5f0]"><div class="mx-auto flex max-w-[1440px] flex-col gap-2 px-5 py-5 text-[10px] text-[#9aa8bd] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-12"><span>China Atuo Market Monthly Update</span><span class="mono">PTC GC BDS</span></div></footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script>
+    // 市场情报内容来自 WorkBuddy 的维护底稿；分类与筛选结构沿用看板原有设计。
+    const news = [
+  {
+    "category": "整体",
+    "topic": "市场数据",
+    "date": "11.30",
+    "headline": "新能源渗透率首破70%，但零售环比降1.1%——存量博弈加剧",
+    "company": "乘联分会",
+    "summary": "乘联分会：11月狭义乘用车零售约163万辆、环比-1.1%；新能源零售渗透率首次破70%（上半月一度73.2%）。解读：渗透率创新高靠燃油车退得更快，不是总需求扩张——总量停滞下，份额争夺会更激烈。",
+    "source": "https://www.zgswcn.com/news.html?aid=388997",
+    "sourceName": "乘联分会/中国商报网"
+  },
+  {
+    "category": "整体",
+    "topic": "市场数据",
+    "date": "11.30",
+    "headline": "新能源批发185万辆逆势环比+4%，合资阵营开始真正出货",
+    "company": "乘联分会",
+    "summary": "乘联分会：11月新能源乘用车批发预估185万辆，同比+8%、环比+4%；比亚迪49.31万辆一家接近吉利+奇瑞+长安之和，上汽大众、一汽大众新能源同比翻倍。解读：增量几乎全来自新能源，合资电动化从\"慢半拍\"转向放量，其电驱/底盘供应链需求随之启动。",
+    "source": "https://www.qiche365.org.cn/index/article/detail/id/43640.html",
+    "sourceName": "乘联分会/汽车投诉网"
+  },
+  {
+    "category": "整体",
+    "topic": "主机厂动态",
+    "date": "11.30",
+    "headline": "车企11月分化加剧：零跑连续5月破10万，赛力斯腰斩",
+    "company": "比亚迪50.02万辆、吉利31.22万辆(BEV+54%)、奇瑞27.4",
+    "summary": "比亚迪50.02万辆、吉利31.22万辆(BEV+54%)、奇瑞27.49万辆、小鹏6.0万辆首破6万(+63.5%)、小米超5万辆、零跑11.18万辆(+59%)、理想4.53万辆、蔚来3.43万辆；赛力斯2.41万辆、同比-56%。解读：规模向头部集中、尾部加速出清，客户结构变化直接影响零部件定点格局——头部客户议价权更强。",
+    "source": "https://www.zgswcn.com/news.html?aid=388997",
+    "sourceName": "中国商报网/中国证券网"
+  },
+  {
+    "category": "整体",
+    "topic": "市场数据",
+    "date": "11.30",
+    "headline": "出口成最确定增量：奇瑞单月18.36万辆居首，吉利出口+155%",
+    "company": "奇瑞11月出口18.36万辆(+34.3%)、1-11月193.6万辆(",
+    "summary": "奇瑞11月出口18.36万辆(+34.3%)、1-11月193.6万辆(+61.4%)；吉利出口10.73万辆(+155%)；比亚迪新能源出口17.28万辆；零跑海外累计超20万辆提前达标。解读：海外从\"补充\"变\"主战场\"，跟随头部车企出海的零部件供应商将获得增量配套机会。",
+    "source": "https://news.qq.com/rain/a/20261202A05LJC00",
+    "sourceName": "腾讯新闻/中国证券网"
+  },
+  {
+    "category": "整体",
+    "topic": "市场数据",
+    "date": "11月",
+    "headline": "碳酸锂跌至约10万元/吨，成本端改善支撑\"以价换量\"",
+    "company": "乘联分会崔东树",
+    "summary": "乘联分会崔东树：碳酸锂价格降至约10万元带来电池成本下降，叠加春节前消费，新能源景气度有望延续。解读：成本下行是继续降价的前提，也意味着电池及电驱供应链的价格压力不会缓解——降本能力是拿定点的关键。",
+    "source": "https://www.cnstock.com/commonDetail/836917",
+    "sourceName": "中国证券网"
+  },
+  {
+    "category": "整体",
+    "topic": "法规与标准",
+    "date": "11月",
+    "headline": "车船税优惠2027年起退出，HEV与纯电商用车持有成本回归全额",
+    "company": "财政部等三部门2026年第19号公告",
+    "summary": "财政部等三部门2026年第19号公告：2027年1月1日起取消节能汽车减半征收车船税、取消纯电动/插混/燃料电池商用车免征，且对实施前车辆同样适用。解读：政策从购置端补贴转向持有端回归，抬升HEV与新能源商用车全生命周期成本，可能前移2026年底抢装需求。",
+    "source": "https://www.yoojia.com/article/8588520800106179986.html",
+    "sourceName": "中国政府网/财政部"
+  },
+  {
+    "category": "LV",
+    "topic": "电气化",
+    "date": "11.11",
+    "headline": "10月新能源销量占比升至64.3%，同比增13.1%",
+    "company": "工信部/中汽协",
+    "summary": "工信部/中汽协：10月新能源汽车销量194万辆、同比+13.1%，占新车总销量64.3%。解读：渗透率突破六成印证电动化主线；注意这是销量口径，看板顶部 KPI 用的是产量口径（10月新能源产量201.7万辆），两者不可混用。",
+    "source": "https://www.miit.gov.cn/xwfb/xwfbh/bxwfbh/art/2026/art_05c4683ad9ee4c3c880485f7a8873601.html",
+    "sourceName": "工业和信息化部"
+  },
+  {
+    "category": "LV",
+    "topic": "市场数据",
+    "date": "11.11",
+    "headline": "乘用车出口同比+62.3%，国内销量持续承压",
+    "company": "中汽协数据",
+    "summary": "中汽协数据：10月乘用车出口约92.7万辆、同比+62.3%，国内销量同比回落。解读：外需强、内需弱的结构未变——出口配套与海外本地化产能是确定性增量方向。",
+    "source": "https://apnews.com/article/2779fbbf91f391dd8a59c7ee626cb1b5",
+    "sourceName": "美联社（引中汽协）"
+  },
+  {
+    "category": "LV",
+    "topic": "电气化",
+    "date": "11.19",
+    "headline": "10月动力电池装车99.4GWh，环比+14%、同比+18.2%",
+    "company": "中国汽车动力电池产业创新联盟",
+    "summary": "中国汽车动力电池产业创新联盟：10月装车量99.4GWh、环比+14%、同比+18.2%。解读：装车量回升印证新能源景气，电驱与热管理配套需求同步走高；但碳酸锂降价使电池及电驱供应链持续承压，降本是保份额的前提。",
+    "source": "https://static2.xunxiang.site/uploads/sites/1240/2026/11/b27e7dd931b91092b01aceaa24c9b64b.pdf",
+    "sourceName": "电池联盟（行业月报转载）"
+  },
+  {
+    "category": "LV",
+    "topic": "发动机/变速箱",
+    "date": "11.09",
+    "headline": "吉利发布甲醇插电混动系统，支持甲醇汽油灵活配比",
+    "company": "吉利发布甲醇插电混动系统",
+    "summary": "吉利发布甲醇插电混动系统，由1.5L甲醇发动机与电机组成，支持甲醇/汽油灵活配比。解读：替代燃料混动路线再进一步，跟踪其对混动专用变速器与电驱总成的配套需求。",
+    "source": "https://finance.sina.com.cn/jjxw/2026-11-09/doc-iniycmua3366934.shtml",
+    "sourceName": "新浪财经/中国汽车质量网"
+  },
+  {
+    "category": "LV",
+    "topic": "发动机/变速箱",
+    "date": "11.12",
+    "headline": "吉利星越L PLUS搭2.0TD混动发动机+3DHT 12合1电驱",
+    "company": "吉利星越L PLUS搭载新一代i-HEV智擎混动系统",
+    "summary": "吉利星越L PLUS搭载新一代i-HEV智擎混动系统，2.0TD混动发动机配3DHT 12合1电驱系统（吉利汽车11月12日发布）。解读：3DHT 多合一电驱是混动核心增量部件，需跟踪其电驱总成/变速轴的配套定点动向。",
+    "source": "https://www.youtube.com/watch?v=Toi3dQuEVb8",
+    "sourceName": "吉利汽车官方发布会"
+  },
+  {
+    "category": "LV",
+    "topic": "电气化/底盘",
+    "date": "11.27",
+    "headline": "宝马新世代i3国产上市：第六代eDrive+800V+电池车身一体化",
+    "company": "广州车展上市",
+    "summary": "广州车展上市，宝马与Momenta联合开发驾驶辅助，搭载第六代eDrive、800V高压平台与电池车身一体化。解读：800V高压与电驱系统集成成豪华品牌新标配，高压电驱、热管理与底盘集成需求上升。",
+    "source": "https://auto.cctv.cn/2026/11/28/ARTIY1eslzUaoia2rgjotwAm261128.shtml",
+    "sourceName": "央视网"
+  },
+  {
+    "category": "LV",
+    "topic": "智能驾驶",
+    "date": "11.02",
+    "headline": "大众中国取得合肥L3道路测试牌照",
+    "company": "大众汽车中国取得合肥L3道路测试牌照（10月26日公布）",
+    "summary": "大众汽车中国取得合肥L3道路测试牌照（10月26日公布），已在真实道路开展测试与数据采集。解读：外资加速在华L3落地，将放大对制动/转向冗余与功能安全方案的需求——正是舍弗勒底盘业务的机会窗口。",
+    "source": "https://www.cqn.com.cn/auto/content/2026-11/02/content_9178881.htm",
+    "sourceName": "中国质量新闻网"
+  },
+  {
+    "category": "LV",
+    "topic": "电子电气架构",
+    "date": "11.10",
+    "headline": "大众考虑把中国开发的CEA架构用于更多海外车型",
+    "company": "据欧洲媒体",
+    "summary": "据欧洲媒体，大众考虑把与小鹏共同开发的中国EE架构用于欧洲主力车型。解读：中国主导的电子电气架构开始反向输出，本土EE供应商随之获得出海配套机会。",
+    "source": "https://www.marklines.com/cn/news/353904?rf=editorspickspnews",
+    "sourceName": "MarkLines"
+  },
+  {
+    "category": "LV",
+    "topic": "智驾/供应商竞争",
+    "date": "11.06",
+    "headline": "法雷奥与QNX智能前视摄像头平台获在华定点，年内投产",
+    "company": "QNX OS for Safety集成至法雷奥新一代智能前视摄像头平台",
+    "summary": "QNX OS for Safety集成至法雷奥新一代智能前视摄像头平台，已获多家在华车企定点。解读：竞对在\"感知硬件+功能安全平台\"上的定点值得盯，这类平台化方案正成为标配入口。",
+    "source": "https://auto.jgvogel.cn/c1628659.shtml",
+    "sourceName": "法雷奥/AI汽车网"
+  },
+  {
+    "category": "LV",
+    "topic": "EEA/供应商竞争",
+    "date": "11月",
+    "headline": "联合电子区域控制器新平台进入量产",
+    "company": "博世与上汽合资的联合电子Zone ECU新平台量产",
+    "summary": "博世与上汽合资的联合电子Zone ECU新平台量产，单颗控制器承载多个功能域，支持多品牌适配。解读：区域集中式架构在本土平台落地，域控竞争进入量产阶段，底盘执行器与域控的接口标准成卡位点。",
+    "source": "https://static2.xunxiang.site/uploads/sites/1240/2026/11/c5e24dc59c3abd81b7943305de5f1a2d.pdf",
+    "sourceName": "《汽车与配件》"
+  },
+  {
+    "category": "LV",
+    "topic": "智驾/竞争",
+    "date": "11.16",
+    "headline": "博世为比亚迪十余款全球化车型供ADAS，11月试生产",
+    "company": "博世提供第四代多功能摄像头及雷达方案",
+    "summary": "博世提供第四代多功能摄像头及雷达方案，首批车型11月试生产，其余2027上半年陆续量产。解读：中国车企出海带动本土供应商跟随全球化，海外配套窗口打开。",
+    "source": "https://www.chinaautosupplier.com/article-23-2.html",
+    "sourceName": "汽车供应商网"
+  },
+  {
+    "category": "LV",
+    "topic": "智能座舱/供应商竞争",
+    "date": "11.13",
+    "headline": "亿咖通扩大与大众合作，供应拉美车型智能座舱",
+    "company": "亿咖通为大众在拉美的多款车型提供智能座舱系统",
+    "summary": "亿咖通为大众在拉美的多款车型提供智能座舱系统。解读：继CEA架构反向输出后，中国Tier1跟随车企平台出海成趋势，本土供应链全球化能力提升，竞争从国内延伸到海外市场。",
+    "source": "https://www.chinaautosupplier.com/article-23-3.html",
+    "sourceName": "汽车供应商网"
+  },
+  {
+    "category": "LV",
+    "topic": "制动/转向/悬架",
+    "date": "11.12",
+    "headline": "线控转向/制动进入旗舰量产，20万级开始试水",
+    "company": "蔚来ET9首个全线控转向量产、理想i9把线控转向+后轮转向列标配、小鹏G",
+    "summary": "蔚来ET9首个全线控转向量产、理想i9把线控转向+后轮转向列标配、小鹏GX博世线控转向全球首发。解读：法规放开+供应链成熟+差异化诉求共振，下探主流市场的关键在成本——谁先降本谁拿20万级入场券。",
+    "source": "https://finance.sina.com.cn/roll/2026-11-12/doc-iniyntut1092986.shtml",
+    "sourceName": "新浪财经"
+  },
+  {
+    "category": "LV",
+    "topic": "制动",
+    "date": "11.16",
+    "headline": "EMB轮边控制器功能安全团体标准发布",
+    "company": "中汽协批准发布",
+    "summary": "中汽协批准发布，亚太股份牵头，细化EMB轮边控制器危害评估、功能安全要求与验证方法。解读：标准先行，EMB量产合规框架成型，功能安全能力成为进入门槛。",
+    "source": "https://www.atc-sh.com/news/111910001914039.html",
+    "sourceName": "ATC汽车技术平台"
+  },
+  {
+    "category": "LV",
+    "topic": "悬架",
+    "date": "11.14",
+    "headline": "保隆科技披露空气悬架项目定点与业务数据",
+    "company": "披露2026上半年智能悬架收入及空气弹簧、供气单元、减振器、主动悬架电液",
+    "summary": "披露2026上半年智能悬架收入及空气弹簧、供气单元、减振器、主动悬架电液泵的车型定点进展。解读：竞对在空悬核心件上的定点扩张值得跟踪，空悬是底盘业务的高价值增量赛道。",
+    "source": "https://www.atc-sh.com/news/111910001914039.html",
+    "sourceName": "ATC汽车技术平台"
+  },
+  {
+    "category": "LV",
+    "topic": "悬架",
+    "date": "11.16",
+    "headline": "上汽大底盘智能悬架项目落地嘉定",
+    "company": "上汽大底盘与淅减签约",
+    "summary": "上汽大底盘与淅减签约，智能悬架项目落地嘉定，规划减振器业务与系统集成研发能力。解读：整车厂向上整合底盘系统能力，挤压传统Tier1的系统集成空间——需强化系统交付而非单一零件供应。",
+    "source": "https://www.atc-sh.com/news/111910001914039.html",
+    "sourceName": "ATC汽车技术平台"
+  },
+  {
+    "category": "LV",
+    "topic": "悬架",
+    "date": "11月",
+    "headline": "威巴克无锡空气弹簧新工厂启用",
+    "company": "科德宝集团旗下威巴克无锡空气弹簧新工厂启用",
+    "summary": "科德宝集团旗下威巴克无锡空气弹簧新工厂启用，用于本地生产配套。解读：外资竞对加码中国空悬产能，本土化竞争加剧，成本与响应速度成关键。",
+    "source": "https://www.atc-sh.com/news/111910001914039.html",
+    "sourceName": "ATC汽车技术平台"
+  },
+  {
+    "category": "LV",
+    "topic": "制动/竞争",
+    "date": "11.12",
+    "headline": "华为EMB搭载广汽埃安Ray7顶配上市，EMB装车破1.5万辆",
+    "company": "Ray7顶配采用华为DriveONE EMB",
+    "summary": "Ray7顶配采用华为DriveONE EMB；4–9月国内乘用车EMB累计装车15,160辆。解读：EMB从示范走向量产配套，华为等新玩家入场，制动系统竞争格局重塑。",
+    "source": "https://www.atc-sh.com/news/111910001914039.html",
+    "sourceName": "ATC汽车技术平台"
+  },
+  {
+    "category": "LV",
+    "topic": "车身/供应商竞争",
+    "date": "11.18",
+    "headline": "天成自控获乘用车座椅骨架项目定点",
+    "company": "天成自控全资子公司获国内知名车企乘用车座椅骨架项目定点",
+    "summary": "天成自控全资子公司获国内知名车企乘用车座椅骨架项目定点。解读：本土供应商在车身结构件定点上持续突破，虽非舍弗勒主业，但反映主机厂降本压力下的国产替代加速趋势。",
+    "source": "https://www.qcgys.com/article-23.html",
+    "sourceName": "汽车供应商网"
+  },
+  {
+    "category": "LV",
+    "topic": "车身",
+    "date": "11.03",
+    "headline": "轻量化车身会议展示多款乘用车结构方案",
+    "company": "轻量化车身技术会议（10月29–30日）上",
+    "summary": "轻量化车身技术会议（10月29–30日）上，红旗、理想、极氪、腾势、奇瑞等展示高强度车身、碰撞传力路径、电池包结构等方案。解读：一体化压铸与高强度钢方案改变车身结构件供应格局，影响底盘与车身连接件的配套方式。",
+    "source": "https://www.sohu.com/a/1096481022_378896",
+    "sourceName": "搜狐汽车"
+  },
+  {
+    "category": "LV",
+    "topic": "产品与技术/转向",
+    "date": "11.26",
+    "headline": "线控转向新国标7月落地，比亚迪折叠方向盘量产打破百年机械连接",
+    "company": "GB 17675—2025于2026年7月1日实施",
+    "summary": "GB 17675—2025于2026年7月1日实施，删除\"转向盘须与车轮保持机械连接\"强制条款。比亚迪方程豹钛9顶配搭折叠方向盘，10秒收纳、寿命8万次。解读：转向从机械件变电控执行器，供应商技术门槛与责任边界同时改变。",
+    "source": "http://jjckb.xinhuanet.com/20261126/eea5351aab8c4dcfa74b993206c0000e/c.html",
+    "sourceName": "经济参考报（新华网）"
+  },
+  {
+    "category": "LV",
+    "topic": "产品与技术/成本",
+    "date": "11.18",
+    "headline": "线控转向成本仍溢价30%，20万级渗透卡在4000—9000元BOM",
+    "company": "外资黑盒线控转向BOM 7000–9000元",
+    "summary": "外资黑盒线控转向BOM 7000–9000元，国产白盒规模化定点4000–6000元，较EPS溢价约30%；One-Box EHB已降至1500–2000元接近标配。解读：线控制动已过成本拐点，线控转向仍在旗舰阶段——成本下探节奏决定20万级市场份额归属。",
+    "source": "https://www.21jingji.com/article/20261112/herald/83055ccb0aebb65af346dd64b5b7c93e.html",
+    "sourceName": "21世纪经济报道/中国青年网"
+  },
+  {
+    "category": "LV",
+    "topic": "供应商竞争/制动",
+    "date": "11.18",
+    "headline": "EMB下探15万元级，博世称本土先发优势缩至数月",
+    "company": "广汽埃安Ray7搭载华为EMB把价格拉到15.38万元",
+    "summary": "广汽埃安Ray7搭载华为EMB把价格拉到15.38万元；博世表示2026年宣布量产使本土先发优势从1–2年缩短到数月，竞争转向成本与响应。解读：EMB未规模化就遭成本下探，量产+降本能力须同时具备，先发窗口正在收窄。",
+    "source": "https://k.sina.com.cn/article_1650111241_625ab30901901i3ji.html",
+    "sourceName": "盖世汽车/新浪看点"
+  },
+  {
+    "category": "LV",
+    "topic": "产品与技术/底盘",
+    "date": "11.18",
+    "headline": "智能底盘2030年线控制动渗透率近90%，市场规模超千亿",
+    "company": "盖世研究院预测",
+    "summary": "盖世研究院预测：2030年国内线控制动渗透率近90%、线控转向超10%、智能悬架超40%。当前One-Box占EHB约70%、SBW标配不足1%。解读：底盘走向XYZ三轴协同与跨域融合，系统集成能力成新竞争点。",
+    "source": "https://m.gasgoo.com/news/70478499.html",
+    "sourceName": "盖世汽车"
+  },
+  {
+    "category": "LV",
+    "topic": "底盘/悬架",
+    "date": "11.18",
+    "headline": "空气悬架渗透率约10%，三家供应商拿走近九成份额",
+    "company": "1–9月空悬标配渗透率约10%",
+    "summary": "1–9月空悬标配渗透率约10%，孔辉、保隆、拓普合计近90%，价格进入20万以下；全主动悬架仍集中蔚来、理想、问界。解读：空悬主流化、主动悬架仍在高端，后来者的窗口在主动悬架而非普通空悬。",
+    "source": "https://auto.gasgoo.com/edm/detail/70478349.html",
+    "sourceName": "盖世汽车"
+  },
+  {
+    "category": "LV",
+    "topic": "法规与标准",
+    "date": "11.04",
+    "headline": "L3准入第二批推进：责任主体转向车企，举证倒置写入法律草案",
+    "company": "工信部称第二批准入试点进行中",
+    "summary": "工信部称第二批准入试点进行中；2026年8月道交法修订草案增设\"自动驾驶特别规定\"专章，明确L3激活状态下车企担责、需自证无关。解读：L2→L3本质是责任主体切换，倒逼转向/制动/供电/算力全系统冗余——底盘供应商的结构性机会。",
+    "source": "https://news.qq.com/rain/a/20261104A03J4B00",
+    "sourceName": "法治日报/腾讯新闻"
+  },
+  {
+    "category": "LV",
+    "topic": "法规与标准",
+    "date": "11月",
+    "headline": "自动驾驶强制国标GB 44721—2026发布，2027年7月实施",
+    "company": "强制性国标《智能网联汽车 自动驾驶系统安全要求》2027年7月1日实施",
+    "summary": "强制性国标《智能网联汽车 自动驾驶系统安全要求》2027年7月1日实施，为L3/L4划定统一准入门槛；2026年新售乘用车组合驾驶辅助装配率超七成、NOA渗透率超30%。解读：2027年是量产合规分水岭，冗余底盘方案须提前卡位。",
+    "source": "https://www.thepaper.cn/newsDetail_forward_34466881",
+    "sourceName": "澎湃新闻"
+  },
+  {
+    "category": "LV",
+    "topic": "主机厂动态",
+    "date": "11.13",
+    "headline": "L3架构下放20万元级：启境GT7八系统冗余，93%用户选高配",
+    "company": "广汽与华为乾崑联合打造",
+    "summary": "广汽与华为乾崑联合打造，供电/信号/算力/定位/感知/通信/转向/制动八大系统双备份，任一故障毫秒级接管；93%用户选L3架构版。解读：20万级用户对智驾付费意愿高于预期，冗余硬件成新卖点，下沉市场的底盘冗余需求被打开。",
+    "source": "https://k.sina.com.cn/article_1838672663_6d97eb1702001rnc6.html",
+    "sourceName": "中国时报/新浪"
+  },
+  {
+    "category": "LV",
+    "topic": "法规与标准",
+    "date": "11.05",
+    "headline": "动力电池将获\"数字身份证\"，2027年起全链强制留痕",
+    "company": "工信部就《动力电池数字身份证管理暂行规定》征求意见",
+    "summary": "工信部就《动力电池数字身份证管理暂行规定》征求意见，24位编码串联生产/装车/换电/维修/回收，拟2027年施行。解读：合规与数据能力成供应链新门槛，电驱与电池相关供应商需提前布局数据追溯。",
+    "source": "https://m.evpartner.com/news/detail-84413.html",
+    "sourceName": "工业和信息化部"
+  },
+  {
+    "category": "LV",
+    "topic": "供应商动态/底盘",
+    "date": "11.06",
+    "headline": "舍弗勒合并纬湃后首秀：从零部件转向整车系统集成",
+    "company": "苏州技术研讨会（11月4–6日）为合并纬湃后首次在华举办",
+    "summary": "苏州技术研讨会（11月4–6日）为合并纬湃后首次在华举办，800+客户、30+场演讲、500+件产品。四大主题覆盖线控转向、全主动悬架(MDA本土研发)、后轮转向、P1/P1.5/P1+P3混动、ZCU与HPC；MultiMode混动变速器4月已全球量产。解读：从\"卖零件\"转向\"交付深度集成系统\"，是舍弗勒在底盘与电驱系统集成能力上的一次集中对外展示。",
+    "source": "https://www.cinn.cn/2026/11-12/7roJJP61.html",
+    "sourceName": "舍弗勒官方/中国工业新闻网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "市场数据",
+    "date": "11.18",
+    "headline": "10月商用车销量35.4万辆、同比-1.8%，1-10月累计+5.3%",
+    "company": "中汽协",
+    "summary": "中汽协：10月商用车产量35万辆、销量35.4万辆、同比-1.8%；1-10月累计366.3万辆、同比+5.3%；客车增、货车微降。解读：累计仍正增长但10月转负，需关注四季度冲量后的需求透支，商用车电驱需求跟销量节奏走。",
+    "source": "https://qc.100lbj.com/news/32941.html",
+    "sourceName": "中汽协会数据"
+  },
+  {
+    "category": "MHCV",
+    "topic": "新能源/政策",
+    "date": "11.30",
+    "headline": "1-10月新能源重卡渗透率39.8%，10月单月57%",
+    "company": "交通运输部披露",
+    "summary": "交通运输部披露，1-10月新能源重卡渗透率39.8%、10月单月达57%，同时推进充换电接口物理规格、电气参数、通信协议标准研究。解读：渗透率加速攀升，补能标准成下一阶段关键——电驱与换电接口标准化是需盯紧的技术变量。",
+    "source": "https://www.mot.gov.cn/xinwen/xinwenfabuhui/202611/t20261127_4228601.html",
+    "sourceName": "交通运输部"
+  },
+  {
+    "category": "MHCV",
+    "topic": "市场数据",
+    "date": "11.30",
+    "headline": "11月重卡止住四连降：批发10.5万辆、同比-7%，终端由降转升",
+    "company": "批发环比+17%、同比-7%（降幅从10月16%收窄）",
+    "summary": "批发环比+17%、同比-7%（降幅从10月16%收窄）；国内终端同比+3%、环比+28%，终结7–10月四个月两位数下滑；1-11月112.4万辆、同比+8%。解读：回升靠政策与冲量，非全面复苏——燃气重卡同期暴跌74%，动力路线分化加剧。",
+    "source": "https://www.cvworld.cn/news/sycnews/guangyao/261204/242534.html",
+    "sourceName": "第一商用车网/方得网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "市场数据",
+    "date": "11.30",
+    "headline": "新能源重卡单月首破5万辆、渗透率67%，同比翻倍",
+    "company": "北斗营运证口径（不含出口军车）",
+    "summary": "北斗营运证口径（不含出口军车）：11月50,027辆、同比+102.8%、环比+69.6%；1-11月287,062辆、同比+72.4%。终端渗透率约67%，每卖3辆重卡2辆是新能源。解读：行业过了\"要不要换\"阶段，但年底翘尾不宜线性外推——重卡电驱需求进入爆发期。",
+    "source": "https://www.evpartner.com/news/280/detail-84629.html",
+    "sourceName": "电车资源/绿色重卡"
+  },
+  {
+    "category": "MHCV",
+    "topic": "市场数据",
+    "date": "11.30",
+    "headline": "燃气重卡同比暴跌74%，油气价格高企挤压成本优势",
+    "company": "11月0号柴油仍在7.5元/升以上、LNG约7–7.5元/公斤",
+    "summary": "11月0号柴油仍在7.5元/升以上、LNG约7–7.5元/公斤，燃气重卡终端预计同比降约74%（去年同期1.94万辆）。解读：改写动力总成路线竞争天平，用户要么转电动要么观望——传统燃气动力链需求快速萎缩。",
+    "source": "https://www.cvworld.cn/news/sycnews/guangyao/261204/242534.html",
+    "sourceName": "第一商用车网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "主机厂动态",
+    "date": "11.30",
+    "headline": "重汽3万辆断层领跑，徐工同比+78%；1-11月重汽份额29.8%",
+    "company": "11月重汽约3万辆(+4%)居首、解放1.8万辆、陕汽超1.6万(+3%",
+    "summary": "11月重汽约3万辆(+4%)居首、解放1.8万辆、陕汽超1.6万(+3%)、福田超1.4万(+7%)、东风约1万、徐工0.8万(+78%)。1-11月重汽33.5万辆(+19%)、份额29.8%。解读：头部集中度继续提升，客户盘点应聚焦重汽、解放、陕汽等头部。",
+    "source": "https://www.find800.cn/news/170245/197",
+    "sourceName": "方得网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "客户动态/新能源",
+    "date": "11月",
+    "headline": "一汽解放11月新能源重卡多点签约交付超3500辆",
+    "company": "鄂尔多斯交付106辆J6G Pro并签1000辆战略合作、漠河鹰驰CTB",
+    "summary": "鄂尔多斯交付106辆J6G Pro并签1000辆战略合作、漠河鹰驰CTB538累计认购2337辆、新疆签约200辆并交付首批100辆。解读：单一主体月度多点集中签约，年底冲量特征明显——头部客户的新能源放量直接拉动电驱桥/电驱系统需求。（原3条合并）",
+    "source": "https://daily.hstong.com/news/detail/26120115075969058",
+    "sourceName": "华盛通/商用车资讯"
+  },
+  {
+    "category": "MHCV",
+    "topic": "客户动态/新能源",
+    "date": "11.05",
+    "headline": "中国重汽向雄安交付40辆新能源搅拌车并签100辆战略合作",
+    "company": "雄安一号站现场交付40辆豪沃新能源搅拌车",
+    "summary": "雄安一号站现场交付40辆豪沃新能源搅拌车，签订100辆合作协议。解读：新能源专用车在基建场景加速渗透，搅拌车电动化带来电驱桥/电驱系统配套增量。",
+    "source": "https://finance.sina.com.cn/roll/2026-11-07/doc-inixwnye4857426.shtml",
+    "sourceName": "新浪财经/商用车界快报"
+  },
+  {
+    "category": "MHCV",
+    "topic": "客户动态/新能源",
+    "date": "11.16",
+    "headline": "陕汽重卡新疆签约100辆新能源牵引车、交付首批30辆",
+    "company": "新疆拜城县签约100辆新能源牵引车",
+    "summary": "新疆拜城县签约100辆新能源牵引车，首批交付30辆M5000E。解读：新能源重卡订单向资源丰富地区集中，牵引车电动化是重卡电驱的主战场。",
+    "source": "https://m.chinatruck.org/news/13_144258.html",
+    "sourceName": "卡车网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "动力/发动机",
+    "date": "11.05",
+    "headline": "玉柴获100台青岛解放载货车发动机配套订单",
+    "company": "签订100台搭载玉柴发动机的青岛解放载货车订单",
+    "summary": "签订100台搭载玉柴发动机的青岛解放载货车订单。解读：传统动力总成在商用车细分市场仍有稳定配套需求，混动/电驱替代是渐进过程而非一蹴而就。",
+    "source": "https://daily.hstong.com/news/detail/26120115075969058",
+    "sourceName": "华盛通/商用车资讯"
+  },
+  {
+    "category": "MHCV",
+    "topic": "制动/转向/悬架",
+    "date": "11.19",
+    "headline": "商用车智能底盘议题转向冗余与协同",
+    "company": "上汽商用车",
+    "summary": "上汽商用车：电制动关注失效备份、电控转向走向线控化与冗余化、电控悬架强调高可靠与多架构空气弹簧。解读：商用车（冗余可靠）与乘用车（成本体验）诉求不同，需分开布局产品线。",
+    "source": "https://auto.gasgoo.com/news/202611/22I70478766C106.shtml",
+    "sourceName": "盖世汽车"
+  },
+  {
+    "category": "MHCV",
+    "topic": "变速箱",
+    "date": "11月",
+    "headline": "法士特发布K平台复合版AMT，覆盖公路/矿用/港口/非道路",
+    "company": "法士特发布K平台复合版AMT",
+    "summary": "法士特发布K平台复合版AMT，覆盖公路/矿用/港口/非道路，同时展示重型集成式AMT、AT、DHT及纯电动力系统。解读：商用车传动向多技术路线平台化扩展，AMT与DHT并行——需关注其变速/电驱一体化布局。",
+    "source": "https://www.bitauto.com/article/1003114073521/",
+    "sourceName": "易车"
+  },
+  {
+    "category": "MHCV",
+    "topic": "EEA/标准",
+    "date": "11.01",
+    "headline": "商用车CAN通信协议国标GB/T 47504—2026实施",
+    "company": "商用车CAN通信协议国标GB/T 47504—2026实施",
+    "summary": "商用车CAN通信协议国标GB/T 47504—2026实施，为商用车控制器间CAN通信提供统一标准依据。解读：通信协议统一降低底盘域控开发门槛，利好线控与域控方案的规模化落地。",
+    "source": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4B22D5A3C221911807EEDD453157E175",
+    "sourceName": "国家标准全文公开系统"
+  },
+  {
+    "category": "MHCV",
+    "topic": "EEA/域控制器",
+    "date": "11.11",
+    "headline": "森鹏电子发布商用车底盘域控制器方案",
+    "company": "森鹏电子发布商用车底盘域控制器方案",
+    "summary": "森鹏电子发布商用车底盘域控制器方案，面向无人物流车集成整车配电与车身控制，管理底盘/上装/智驾单元供电与信号，支持CAN与远程OTA。解读：底盘域控是线控化的载体，本土Tier1抢先布局，竞争前移。",
+    "source": "https://m.automotive.org.cn/news/article_99733.html",
+    "sourceName": "汽车产业互联"
+  },
+  {
+    "category": "MHCV",
+    "topic": "制动",
+    "date": "11.18",
+    "headline": "格陆博披露商用车EMB研发：已开发120kN、220kN级卡钳",
+    "company": "格陆博CTO披露推进乘用车及商用车EMB",
+    "summary": "格陆博CTO披露推进乘用车及商用车EMB，已开发120kN、220kN级卡钳，并介绍AI在结构设计与参数优化中的应用。解读：EMB向大吨位商用车延伸，商用车制动执行器的技术门槛与价值量更高。",
+    "source": "https://www.atc-sh.com/news/111910001914039.html",
+    "sourceName": "ATC汽车技术平台"
+  },
+  {
+    "category": "MHCV",
+    "topic": "补能技术/客户动态",
+    "date": "11.06",
+    "headline": "福田汽车发布商用车超充战略，布局兆瓦快充与V2G",
+    "company": "福田汽车发布商用车超充战略",
+    "summary": "福田汽车发布商用车超充战略，介绍适配兆瓦级快充的产品及超充设施、V2G桩、云平台布局。解读：补能基建与整车协同推进，超充对电驱与热管理系统提出更高要求。",
+    "source": "https://finance.sina.com.cn/roll/2026-11-07/doc-inixwnye4857426.shtml",
+    "sourceName": "新浪财经/商用车界快报"
+  },
+  {
+    "category": "MHCV",
+    "topic": "L3+/ADS/供应商竞争",
+    "date": "11.09",
+    "headline": "卓驭科技商用车PDS5扩展至城区NOA，配套6家重卡品牌",
+    "company": "卓驭科技商用车PDS5在高速辅助基础上拓展城区NOA",
+    "summary": "卓驭科技商用车PDS5在高速辅助基础上拓展城区NOA，覆盖客车、轻卡、城配VAN，已进入6家商用车品牌配套。解读：智驾下沉至商用车，冗余制动/转向需求同步上升，底盘执行器迎来新配套窗口。",
+    "source": "https://www.chinaautosupplier.com/article-23-4.html",
+    "sourceName": "汽车供应商网/央广网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "L3+/ADS/客户动态",
+    "date": "11.10",
+    "headline": "飞碟汽车与嬴彻推出前装量产L4新能源无人轻卡",
+    "company": "飞碟汽车与嬴彻基于飞碟EW5底盘正向开发前装量产L4新能源无人轻卡",
+    "summary": "飞碟汽车与嬴彻基于飞碟EW5底盘正向开发前装量产L4新能源无人轻卡，面向支线城配与园区物流。解读：L4正向开发重构底盘架构，线控执行器成标配，是底盘供应商的增量入口。",
+    "source": "https://www.chinaautosupplier.com/article-23-4.html",
+    "sourceName": "汽车供应商网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "L3+/ADS",
+    "date": "11.24",
+    "headline": "广州港与广汽领程启动港外L4自动驾驶重卡示范",
+    "company": "广州港与广汽领程在南沙粮食通用码头启动港外L4自动驾驶重卡示范",
+    "summary": "广州港与广汽领程在南沙粮食通用码头启动港外L4自动驾驶重卡示范，探索自动驾驶集卡从港内向港外道路延伸，搭建\"车—路—云\"体系。解读：封闭场景L4向开放道路延伸，推动冗余底盘的量产验证。",
+    "source": "https://gwj.gz.gov.cn/xwzx/gzgxw/content/post_11122171.html",
+    "sourceName": "广州市港务局"
+  },
+  {
+    "category": "MHCV",
+    "topic": "法规/底盘",
+    "date": "11月底",
+    "headline": "底盘换电首个互换标准QC/T 1325—2026发布，跨品牌互换破局",
+    "company": "工信部发布国内首个底盘换电互换标准",
+    "summary": "工信部发布国内首个底盘换电互换标准，宁德时代及时代骐骥牵头起草。解读：过去换电站只服务单一品牌，标准统一后跨品牌互换成为可能，换电站资产周转率被重算——底盘接口标准化是需盯紧的技术变量。",
+    "source": "https://mp.weixin.qq.com/s?__biz=MzAxNDgwODM3NA==&mid=2648562499&idx=1",
+    "sourceName": "工信部/行业深度观察"
+  },
+  {
+    "category": "MHCV",
+    "topic": "法规与标准",
+    "date": "11月",
+    "headline": "国七进入发布前窗口期：NOx较国六降60%，单车成本增3–8万元",
+    "company": "生态环境部已完成重型车国七征求意见稿技术审查",
+    "summary": "生态环境部已完成重型车国七征求意见稿技术审查，预计2026年底发布、2028重点区域试点、2029–2030全国实施。首次纳入制动粉尘与轮胎磨损，新增冷态460限值（需EHC）。解读：后处理系统整体重做，是排放供应链未来三年的确定性增量。",
+    "source": "https://so.html5.qq.com/page/real/search_news?docid=70000021_4866afd016d55752",
+    "sourceName": "生态环境部/行业研报综合"
+  },
+  {
+    "category": "MHCV",
+    "topic": "法规与标准",
+    "date": "11月",
+    "headline": "国四以旧换新最后两月放量，新能源比重卡燃油多3万元补贴",
+    "company": "220亿元超长期特别国债支持老旧营运货车报废更新",
+    "summary": "220亿元超长期特别国债支持老旧营运货车报废更新，11月起多地开放国四补贴申领，新能源单车补贴比国六柴油/燃气高3万元且资金优先倾斜。解读：窗口2026年底到期，透支明年需求风险需在2027Q1观察。",
+    "source": "https://www.cvworld.cn/news/sycnews/guangyao/261204/242534.html",
+    "sourceName": "第一商用车网"
+  },
+  {
+    "category": "MHCV",
+    "topic": "法规/排放",
+    "date": "11.03",
+    "headline": "临沂对国三及以下柴油货车禁限行，11月起停办外地国四转入",
+    "company": "临沂对国三及以下柴油货车实施禁限行",
+    "summary": "临沂对国三及以下柴油货车实施禁限行，11月起停办外地国四转入，地方加严柴油货车管理。解读：地方排放限行是国七全面实施前的渐进信号，加速老旧柴油动力链退出。",
+    "source": "https://www.linyi.gov.cn/info/3442/520409.htm",
+    "sourceName": "临沂市人民政府"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "市场数据",
+    "date": "11.18",
+    "headline": "10月摩托车销量同比+14.7%，电摩+15.4%",
+    "company": "中国摩托车商会",
+    "summary": "中国摩托车商会：10月全行业摩托车销量201.21万辆、同比+14.7%，其中电动摩托车34.76万辆、同比+15.4%，国内销售73.57万辆。解读：两轮电动化稳步推进，但电摩占比仍不足两成——增量空间大，电驱/电池配套需求持续上升。",
+    "source": "https://zhuzaotoutiao.com/xw/html/25269.shtml",
+    "sourceName": "中国摩托车商会数据"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "市场数据",
+    "date": "11.16",
+    "headline": "1-10月电摩产销同比增约13%，出口增速跑赢内销",
+    "company": "中国摩托车商会",
+    "summary": "中国摩托车商会：1-10月电摩产销333.07万/328.42万辆(+12.69%/+13.54%)；全行业产销2068.37万/2059.05万辆(+13.24%/+12.91%)，国内销售765.39万辆(+6.17%)。解读：出口是主要增量，海外电摩配套是值得关注的方向。",
+    "source": "https://leofund.cn/insights/motorcycle-daily-2026-11-25",
+    "sourceName": "中国摩托车商会"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "市场数据/客户",
+    "date": "11.24",
+    "headline": "摩托车出口量增12.6%、非洲+33%，均价仍低国际四成",
+    "company": "中国摩托车商会",
+    "summary": "中国摩托车商会：1-10月整车出口1689.01万辆(+12.58%)、额114.94亿美元(+22.89%)，均价约680美元较全球均价1100美元低近四成；对非636.30万辆(+33.07%)。解读：中大排量出口额占比不足两成，高端化待培育——高价值动力总成有提升空间。",
+    "source": "https://m.zol.com.cn/article/12765275.html",
+    "sourceName": "中国摩托车商会/中关村在线"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "客户动态",
+    "date": "11.03",
+    "headline": "春风Q3燃油摩托+99%、大排量+28%，米兰展扩矩阵",
+    "company": "春风Q3全地形车7.5万台(+56%)、燃油摩托10.9万台(+99%",
+    "summary": "春风Q3全地形车7.5万台(+56%)、燃油摩托10.9万台(+99%，250cc以上5.95万台+28%)、电摩17万台(+67%)；米兰展发布550MT、电子离合、998cc涡轮增压XFORCE X10。解读：大排量与全地形车是高价值增量，对高性能动力总成与传动需求上升。",
+    "source": "https://www.cinn.cn/qc/2026/11-10/514lxLJ1.html",
+    "sourceName": "券商研报/中国工业新闻网"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "关键技术/客户动态",
+    "date": "11.03",
+    "headline": "九号Segway米兰展展示三大电摩系列，800V+CTB+快充",
+    "company": "九号Segway在米兰展展示电动越野、巡航及高性能三大电摩系列",
+    "summary": "九号Segway在米兰展展示电动越野、巡航及高性能三大电摩系列，规划800V平台、CTB底盘、快充。解读：800V+CTB向两轮渗透，高压电驱与底盘集成需求上升，是两轮电驱的技术升级方向。",
+    "source": "https://finance.sina.com.cn/jjxw/2026-11-06/doc-inixuqia5481913.shtml",
+    "sourceName": "新浪财经/36氪"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "电气化/关键技术",
+    "date": "11.03",
+    "headline": "EZI公布两轮电动技术路线：400V高压平台+半固态电池",
+    "company": "EZI在米兰展展示高性能电摩",
+    "summary": "EZI在米兰展展示高性能电摩，公布400V高压平台、半固态电池与快充规划。解读：高压平台与半固态电池成高端电摩竞争点，电驱系统电压等级随之提升。",
+    "source": "https://www.ithome.com/1/023/247.htm",
+    "sourceName": "IT之家"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "客户动态/电气化",
+    "date": "11.22",
+    "headline": "张雪机车规划2027年推外卖骑手电摩，100/150km续航",
+    "company": "张雪机车规划2027年推出面向外卖骑手的电摩",
+    "summary": "张雪机车规划2027年推出面向外卖骑手的电摩，提供100/150km两种续航版本，面向通勤运营场景。解读：细分运营场景定制电摩兴起，续航与成本的平衡成关键，低成本电驱方案有市场。",
+    "source": "https://www.drd.com.cn/xinche/202611/170767.html",
+    "sourceName": "电动新物种"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "产品申报/竞争",
+    "date": "11月",
+    "headline": "雅迪/爱玛/立马/绿佳密集申报高速电摩，进入工信部公示",
+    "company": "雅迪YD3000DT-8F申报80km/h、爱玛AM1000DT-20D",
+    "summary": "雅迪YD3000DT-8F申报80km/h、爱玛AM1000DT-20D申报55km/h、立马与绿佳进入第413/414批公示。解读：新国标与3C监管趋严下，合规高速电摩成申报热点，头部品牌加速卡位。（原4条合并）",
+    "source": "https://finance.sina.com.cn/stock/aigc/xcsb/2026-11-04/doc-inixnuiq2034058.shtml",
+    "sourceName": "新浪财经"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "法规与标准",
+    "date": "11.01",
+    "headline": "电动自行车新版CCC认证规则11月1日实施",
+    "company": "新版电动自行车强制性产品认证（CCC）实施规则11月1日起实施",
+    "summary": "新版电动自行车强制性产品认证（CCC）实施规则11月1日起实施，涉及认证要求与产品边界管理。解读：认证趋严抬高合规门槛，加速中小玩家出清，头部品牌的配套份额上升。",
+    "source": "https://xxgk.www.jiyuan.gov.cn/scjdglj/14213/16822/16839/t1011644.html",
+    "sourceName": "国家认监委（济源市市监局转载）"
+  },
+  {
+    "category": "2Wheeler",
+    "topic": "法规与标准",
+    "date": "11月",
+    "headline": "电摩锂电池强制国标GB 36672—2026发布，2027年7月实施",
+    "company": "电摩锂电池国标由推荐性升级为强制性GB 36672—2026",
+    "summary": "电摩锂电池国标由推荐性升级为强制性GB 36672—2026，新增低温循环后加热、挤压、热扩散、阻燃测试，2027年7月实施。解读：发布≠实施，需提前做合规日历与在制车型认证准备。",
+    "source": "https://leofund.cn/insights/motorcycle-daily-2026-11-25",
+    "sourceName": "市场监管总局"
+  },
+  {
+    "category": "Off-road",
+    "topic": "市场数据",
+    "date": "11月",
+    "headline": "1-10月挖掘机销量同比+22%，出口增速反超内需",
+    "company": "中国工程机械工业协会",
+    "summary": "中国工程机械工业协会：1-10月挖掘机销量234,499台(+22%)，其中国内114,031台(+15.9%)、出口120,468台(+28.4%)。解读：内需修复+出口拓展双支撑，非道路电驱需求随出口与国内回暖同步走高。",
+    "source": "http://www.cncma.org/article/22916",
+    "sourceName": "中国工程机械工业协会"
+  },
+  {
+    "category": "Off-road",
+    "topic": "市场数据",
+    "date": "11.14",
+    "headline": "10月工程机械六类产品销量同比增长，升降平台增幅居前",
+    "company": "中国工程机械工业协会10月快报",
+    "summary": "中国工程机械工业协会10月快报：挖掘机、装载机、平地机、工业车辆、压路机、升降工作平台六类产品销量同比增长，升降工作平台增幅居前。解读：非道路机械全面回暖，电动化渗透加快——升降平台与叉车是电动化率最高的品类。",
+    "source": "https://m.mysteel.com/a/26120217/1048BDA9647B4B8D_abc.html",
+    "sourceName": "我的钢铁网（引协会）"
+  },
+  {
+    "category": "Off-road",
+    "topic": "市场数据",
+    "date": "11月",
+    "headline": "11月工程机械开工率54.7%，工作时长同比+6.2%",
+    "company": "中国工程机械工业协会",
+    "summary": "中国工程机械工业协会：11月主要产品月平均工作时长89.4小时(+6.2%)、开工率54.7%(-1.82pct)；装载机68.5%、叉车70.7%领先。解读：时长回升但开工率同比仍降，是存量利用而非保有量扩张——新增设备需求有限，电动化改造是主要增量。",
+    "source": "http://www.cncma.org/article/22950",
+    "sourceName": "中国工程机械工业协会"
+  },
+  {
+    "category": "Off-road",
+    "topic": "电动化/智能化",
+    "date": "11.24",
+    "headline": "bauma CHINA 2026开幕：电动化与无人化成主线，海外观众占29%",
+    "company": "上海宝马展双馆启幕",
+    "summary": "上海宝马展双馆启幕，山推、雷沃、柳工、徐工、中联等展示纯电及AI装备，海外观众占29%。解读：矿山装备从\"大吨位单机\"转向\"电动化+无人化\"成套方案，电驱系统成核心配套。（原4条合并）",
+    "source": "https://www.xinhuanet.com/info/20261126/9fac94a7809c4c2e88f0949eb6a5c0fa/c.html",
+    "sourceName": "新华网"
+  },
+  {
+    "category": "Off-road",
+    "topic": "产品与技术",
+    "date": "11.23",
+    "headline": "电动装载机累计占比32.2%、电动叉车82.1%、升降平台93.2%",
+    "company": "工程机械电动化绿色发展大会披露",
+    "summary": "工程机械电动化绿色发展大会披露：电动装载机累计占比32.2%、电动叉车82.1%、升降平台93.2%。解读：叉车电动化近完成，装载机处渗透率爬坡中段——后者是电驱供应商的主战场。",
+    "source": "http://www.cncma.org/article/22924",
+    "sourceName": "中国工程机械工业协会"
+  },
+  {
+    "category": "Off-road",
+    "topic": "智能化/客户动态",
+    "date": "11.24",
+    "headline": "徐工宝马展集中发布AI助手与混动电驱装备，交付300台无人矿卡",
+    "company": "徐工发布AI助手（手机端运维、车载离线交互、多机协同无人施工）",
+    "summary": "徐工发布AI助手（手机端运维、车载离线交互、多机协同无人施工），展示混动电驱装载机、零碳矿山组合，并与力拓、淡水河谷等签约交付300台纯电无人驾驶矿用宽体车。解读：单一主体多事件合并，矿山电动化无人化项目实质落地，混动电驱需求明确。（原3条合并）",
+    "source": "https://szb.cnxz.com.cn/xzrb/pc/att/202611/26/ed67f33c-7113-4308-a0e2-de6ef36369b8.pdf",
+    "sourceName": "徐州日报/徐工官网"
+  },
+  {
+    "category": "Off-road",
+    "topic": "电动化/智能化",
+    "date": "11.24",
+    "headline": "柳工展示8128TE纯电装载机与可量产无人电动挖掘机922FE",
+    "company": "柳工展示8128TE纯电装载机",
+    "summary": "柳工展示8128TE纯电装载机，并与网易灵动联合发布可量产无人电动挖掘机922FE。解读：电动+无人成套方案成矿山装备标配，电驱系统需求明确。",
+    "source": "https://www.liugong.com/newslist/1086.html",
+    "sourceName": "柳工官网"
+  },
+  {
+    "category": "Off-road",
+    "topic": "市场/竞争",
+    "date": "11.26",
+    "headline": "中联重科发布\"物理AI\"新定位，覆盖工程/农业/矿山",
+    "company": "中联重科在上海宝马展期间发布\"物理AI\"新企业定位与覆盖工程/农业/矿山",
+    "summary": "中联重科在上海宝马展期间发布\"物理AI\"新企业定位与覆盖工程/农业/矿山的全场景解决方案。解读：工程机械龙头向智能化转型，成套解决方案竞争加剧，电驱与智能执行器需求上升。",
+    "source": "https://www.cnfin.com/qy-lb/detail/20261126/4500547_1.html",
+    "sourceName": "新华财经"
+  },
+  {
+    "category": "Off-road",
+    "topic": "客户动态/电动化",
+    "date": "11.25",
+    "headline": "山河智能电动旋挖钻机签超亿元订单，7款机型已销售",
+    "company": "山河智能在宝马展期间交流会签订电动旋挖钻机超亿元订单",
+    "summary": "山河智能在宝马展期间交流会签订电动旋挖钻机超亿元订单，已有7款机型实现销售。解读：电动化专用装备获市场验证，电动旋挖成新增长点，专用电驱系统随之放量。",
+    "source": "https://news.mysteel.com/a/26112709/3928DCB4D9B6EC0D.html",
+    "sourceName": "我的钢铁网"
+  },
+  {
+    "category": "Off-road",
+    "topic": "动力/电动化",
+    "date": "11月",
+    "headline": "沃尔沃遍达展示非道路多元动力：电动化变速箱+地下矿山电驱+D13发动机",
+    "company": "沃尔沃遍达展示非道路多元动力方案",
+    "summary": "沃尔沃遍达展示非道路多元动力方案：电动化变速箱子系统、地下矿山一体化电驱方案与D13发动机。解读：外资动力供应商多路线布局，非道路电驱竞争全球化，技术合作与本地化是应对方向。",
+    "source": "https://news.d1cm.com/col/1000/xpss/",
+    "sourceName": "第一工程机械网"
+  },
+  {
+    "category": "Off-road",
+    "topic": "动力/竞争",
+    "date": "11.17",
+    "headline": "福田康明斯披露非道路动力路径：道路/非道路共享全球技术平台",
+    "company": "福田康明斯披露非道路动力路径",
+    "summary": "福田康明斯披露非道路动力路径：道路与非道路共享全球技术平台、工厂与供应链，研发制造资源在商用车与工程机械动力市场复用。解读：平台化复用摊薄成本，本土动力供应商面临更激烈的成本竞争。",
+    "source": "https://auto.cri.cn/20261117/eb28f360-5345-4ee4-bcd0-65f86a4fe7b6.html",
+    "sourceName": "国际在线/中国汽车报"
+  },
+  {
+    "category": "Off-road",
+    "topic": "法规/排放",
+    "date": "11.03",
+    "headline": "广州发布非道路机械排气污染防治办法，环保编码+定位联网",
+    "company": "广州发布非道路机械排气污染防治办法",
+    "summary": "广州发布非道路机械排气污染防治办法，要求机械环保编码登记、排放状况与定位联网监督，11月9日施行。解读：非道路排放监管趋严信号，加速高排放老旧机械退出，电动化替代受益。",
+    "source": "https://sthjj.gz.gov.cn/gkmlpt/content/11/11084/post_11084648.html",
+    "sourceName": "广州市生态环境局"
+  },
+  {
+    "category": "Off-road",
+    "topic": "智能化/客户动态",
+    "date": "11.08",
+    "headline": "中国国际农机展展示智能农机与田间自动化方案",
+    "company": "中国国际农机展（10月天津举行）展示植保无人机自动作业、拖拉机车载智能体",
+    "summary": "中国国际农机展（10月天津举行）展示植保无人机自动作业、拖拉机车载智能体、视觉除草机器人等智能农机与田间自动化方案。解读：农业装备智能化兴起，电驱与执行器在低速大扭矩场景有新应用。",
+    "source": "https://news.yunnan.cn/system/2026/11/08/034191534.shtml",
+    "sourceName": "新华网"
+  }
+];
+    const topics = {
+      all:['全部主题','主机厂动态','供应商 / 竞争对手','客户项目 / 定点','产品与技术','市场数据','法规与标准'],
+      LV:['全部主题','产品与技术','汽油机 / 发动机','柴油 / 天然气 / 其他动力','变速箱 / DHT','电气化 / 电池','智驾 / ADS','制动','转向','悬架','车身 / 座舱','EEA','市场数据','主机厂动态','供应商 / 竞争对手','客户项目 / 定点','法规与标准'],
+      MHCV:['全部主题','产品与技术','发动机 / 排放法规','变速箱','新能源 / 补能','EEA','L3+ / ADS','制动','转向','悬架','市场数据','主机厂动态','供应商 / 竞争对手','客户项目 / 定点','法规与标准'],
+      '2Wheeler':['全部主题','产品与技术','电气化 / 电池','电机 / 电控 / 热管理','底盘 / 制动 / 安全','智能化 / 网联','主机厂动态','供应商 / 竞争对手','客户项目 / 定点','产品申报','市场数据','法规与标准'],
+      'Off-road':['全部主题','产品与技术','柴油 / 燃气 / 发动机','电动化 / 混动','传动 / 液压 / 热管理','智能化 / 无人化','主机厂动态','供应商 / 竞争对手','客户项目 / 定点','市场数据','法规与标准']
+    };
+    function primaryNewsTopic(item) {
+      const raw=String(item.topic||'').split(/[\/／]/)[0].trim(), text=(item.topic+' '+item.headline+' '+item.summary).toLowerCase(), cat=item.category;
+      if(cat==='整体') {
+        if(/法规|标准/.test(raw)) return '法规与标准';
+        if(/市场/.test(raw)||/销量|产量|出口|渗透率|价格|批发|零售/.test(text)) return '市场数据';
+        if(/客户|定点|订单|交付|签约/.test(text)) return '客户项目 / 定点';
+        if(/供应商|竞争/.test(raw+' '+text)) return '供应商 / 竞争对手';
+        if(/主机厂|车企|汽车/.test(raw+' '+text)) return '主机厂动态';
+        return '产品与技术';
+      }
+      if(/法规|标准/.test(raw)) return '法规与标准';
+      if(/市场/.test(raw)) return '市场数据';
+      if(/客户|定点|订单|交付|签约/.test(raw)) return '客户项目 / 定点';
+      if(/供应商|竞争/.test(raw)) return '供应商 / 竞争对手';
+      if(/主机厂|车企/.test(raw)) return '主机厂动态';
+      if(cat==='LV') {
+        if(/柴油|天然气|燃气/.test(raw)) return '柴油 / 天然气 / 其他动力';
+        if(/汽油|发动机|动力/.test(raw)) return '汽油机 / 发动机';
+        if(/变速箱|传动|DHT/.test(raw)) return '变速箱 / DHT';
+        if(/电气化|电池|新能源/.test(raw)) return '电气化 / 电池';
+        if(/智驾|智能驾驶|ADS/.test(raw)) return '智驾 / ADS';
+        if(/制动/.test(raw)) return '制动';
+        if(/转向/.test(raw)||(/产品与技术/.test(raw)&&/转向/.test(item.topic))) return '转向';
+        if(/悬架/.test(raw)||(/底盘/.test(raw)&&/悬架/.test(item.topic))) return '悬架';
+        if(/车身|座舱|座椅/.test(raw)) return '车身 / 座舱';
+        if(/EEA|电子电气/.test(raw)) return 'EEA';
+        return '产品与技术';
+      }
+      if(cat==='MHCV') {
+        if(/发动机|排放|柴油|动力/.test(raw)) return '发动机 / 排放法规';
+        if(/变速箱|传动/.test(raw)) return '变速箱';
+        if(/新能源|电动|补能/.test(raw)) return '新能源 / 补能';
+        if(/EEA|域控制器/.test(raw)) return 'EEA';
+        if(/L3|ADS|智驾|驾驶/.test(raw)) return 'L3+ / ADS';
+        if(/制动/.test(raw)) return '制动';
+        if(/转向/.test(raw)) return '转向';
+        if(/悬架/.test(raw)) return '悬架';
+      }
+      if(cat==='2Wheeler') {
+        if(/法规|标准/.test(raw)) return '法规与标准';
+        if(/市场/.test(raw)) return '市场数据';
+        if(/客户|动态/.test(raw)) return '客户项目 / 定点';
+        if(/电气化|电动|电池/.test(raw)) return '电气化 / 电池';
+        if(/电机|电控|热管理/.test(raw)) return '电机 / 电控 / 热管理';
+        if(/制动|底盘|安全/.test(raw)) return '底盘 / 制动 / 安全';
+        if(/智能|网联/.test(raw)) return '智能化 / 网联';
+        if(/申报/.test(raw)) return '产品申报';
+      }
+      if(cat==='Off-road') {
+        if(/法规|排放/.test(raw)) return '法规与标准';
+        if(/市场/.test(raw)) return '市场数据';
+        if(/客户|动态/.test(raw)) return '客户项目 / 定点';
+        if(/柴油|燃气|发动机|动力/.test(raw)) return '柴油 / 燃气 / 发动机';
+        if(/电动|混动|电气化/.test(raw)) return '电动化 / 混动';
+        if(/传动|液压|热管理/.test(raw)) return '传动 / 液压 / 热管理';
+        if(/智能|无人/.test(raw)) return '智能化 / 无人化';
+      }
+      return '产品与技术';
+    }
+    const topicMatches = (item, topic) => topic==='全部主题' || primaryNewsTopic(item)===topic;
+    let category='all', activeTopic='全部主题', query='';
+    const grid=document.getElementById('newsGrid'), row=document.getElementById('topicRow');
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function updateCounts(){
+      const _countAll=document.getElementById('countAll');if(_countAll)_countAll.textContent=news.length;
+      const _countSources=document.getElementById('countSources');if(_countSources)_countSources.textContent=new Set(news.map(n=>n.sourceName)).size;
+      document.querySelectorAll('.toolbar .tab').forEach(b=>{const key=b.dataset.category;const n=key==='all'?news.length:news.filter(item=>item.category===key).length;b.querySelector('.tab-count').textContent=n;});
+    }
+    function drawTopics(){ row.innerHTML=(topics[category]||topics.all).map(t=>`<button class="topic-chip ${t===activeTopic?'active':''} shrink-0 rounded-full border border-[#dde5f0] bg-white px-3 py-1.5 text-[10px] font-semibold text-[#55667f] transition" data-topic="${esc(t)}">${esc(t)}</button>`).join(''); row.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{activeTopic=b.dataset.topic;drawTopics();render()})); }
+    function render(){
+      const items=news.filter(n=>(category==='all'||n.category===category)&&topicMatches(n,activeTopic)&&(!query||`${n.headline} ${n.company} ${n.summary} ${n.topic}`.toLowerCase().includes(query.toLowerCase())));
+      document.getElementById('resultHeading').textContent=`2026年11月 · ${category==='all'?'全部动态':category+' 动态'}`;
+      document.getElementById('resultCount').textContent=`${items.length} 条`;
+      document.getElementById('emptyState').classList.toggle('hidden',items.length!==0);
+      grid.innerHTML=items.map((n,i)=>`<article class="news-card" style="animation-delay:${Math.min(i*25,180)}ms"><div class="flex flex-wrap items-center gap-2"><span class="rounded-full bg-[#eaf2fc] px-3 py-1.5 text-[10px] font-semibold tracking-wide text-[#0a4da6]">${esc(n.category)}</span><span class="news-meta">${esc(primaryNewsTopic(n))}</span><span class="ml-auto mono news-meta">${esc(n.date)}</span></div><h3 class="news-title mt-4">${esc(n.headline)}</h3><div class="news-meta mt-2 font-medium">${esc(n.company)}</div><p class="news-summary mt-3">${esc(n.summary)}</p><a href="${esc(n.source)}" target="_blank" rel="noopener noreferrer" class="source-link news-source mt-4"><i class="fa fa-external-link"></i>${esc(n.sourceName)}<span class="mono font-normal text-[#9aa8bd]">查看原文 ↗</span></a></article>`).join('');
+    }
+    document.querySelectorAll('.toolbar .tab').forEach(b=>b.addEventListener('click',()=>{category=b.dataset.category;activeTopic='全部主题';document.querySelectorAll('.toolbar .tab').forEach(x=>x.classList.toggle('active',x===b));drawTopics();render()}));
+    document.getElementById('searchInput').addEventListener('input',e=>{query=e.target.value.trim();render()});
+    updateCounts(); drawTopics(); render();
+
+    document.body.classList.add('has-side-nav');
+    const productData = [
+      {key:'UWB', title:'UWB 数字钥匙', total:2796622, image:'https://car3.autoimg.cn/cardfs/product/g33/M08/8E/DB/1400x1050_autohomecar__ChxpVWk5TvqAGbrEABNJ6jZqk60161.jpg', imageSource:'https://www.autohome.com.cn/cars/imgs-5769-73655-1-x/12464437.html', imageAlt:'特斯拉 Model Y 外观', monthly:[289806,226155,302515,258947,282290,319702,299635,288151,288376,241045], models:[['Model Y',516586],['Model 3',294303],['MI YU7',150274],['NIO ES8',119232],['ZEEKR 7X',97165]]},
+      {key:'后轮转向', title:'后轮转向', total:640336, image:'https://car2.autoimg.cn/cardfs/product/g32/M02/4F/72/autohomecar__ChxkPmc3RKyAGDmVAD-DWQ3OSOE496.jpg', imageSource:'https://www.autohome.com.cn/cars/imgs-3862-70198-1-6552/10776535.html', imageAlt:'奔驰 GLC 外观', monthly:[50329,21055,54348,42610,49855,70303,74702,85676,92941,98517], models:[['GLC',88777],['AITO M9',65314],['C-Class',55961],['BYD DaTang',54584],['VOYAH Dream',43869]]},
+      {key:'空气悬架', title:'空气悬架', total:1788160, image:'https://global-img.bitauto.com/usercenter/yhzx/20250926/763/w1200_yichecar_887576476336101.jpg.webp', imageSource:'https://www.bitauto.com/article/1003103922046/', imageAlt:'理想 i6 外观', monthly:[146291,94684,157219,176977,210671,177997,176232,191569,203741,252779], models:[['LI i6',165288],['MI SU7',152453],['MI YU7',143676],['NIO ES8',128026],['ZEEKR 9X',88717]]},
+      {key:'线控制动', title:'线控制动', total:59738, image:'https://static.mianbaoban-assets.eet-china.com/xinyu-images/MBXY-CR-b6d92ddb93b886c57e07d878cc9bd1ec.png', imageSource:'https://www.eet-china.com/mp/a481271.html', imageAlt:'理想 L8 外观', monthly:[1750,1379,3042,1113,4614,8874,11478,7591,8245,11652], models:[['LI L8',30552],['LI L9',23571],['BYD Tang',2700],['EXEED EX7',1577],['Ray7',1338]]}
+    ];
+    const fmtProduct = n => new Intl.NumberFormat('zh-CN').format(n);
+    function renderProductAnalysis(){
+      const root=document.getElementById('productAnalysisContent');if(!root)return;
+      const cards=productData.map((p,index)=>{
+        const peak=Math.max(...p.monthly,1), bars=p.monthly.map((v,i)=>{const h=Math.max(3,Math.round(v/peak*56));return `<g><title>${i+1}月：${fmtProduct(v)}辆</title><rect x="${20+i*34}" y="${72-h}" width="20" height="${h}" rx="3" fill="${index===0?'#0a4da6':index===1?'#4478c9':index===2?'#76a5e8':'#b3c9e8'}"/><text x="${30+i*34}" y="90" text-anchor="middle" fill="#8290a5" font-size="8">${i+1}</text></g>`}).join('');
+        const maxModel=Math.max(...p.models.map(m=>m[1]),1);
+        const rows=p.models.map(([name,value],i)=>`<div class="product-model-row"><span class="product-rank">${String(i+1).padStart(2,'0')}</span><span class="product-model-name">${name}</span><span class="product-model-bar"><i style="width:${Math.round(value/maxModel*100)}%"></i></span><strong>${(value/10000).toFixed(1)}万</strong></div>`).join('');
+        return `<article class="product-card"><div class="product-image-wrap"><img src="${p.image}" alt="${p.imageAlt}" loading="lazy" referrerpolicy="no-referrer"><span class="product-system-tag">${p.key}</span></div><div class="product-card-body"><div class="product-card-title"><div><p class="mono text-[10px] uppercase tracking-[.16em] text-[#9aa8bd]">2026 YTD · JAN—OCT</p><h3>${p.title}</h3></div><div class="product-total">${(p.total/10000).toFixed(2)}<small>万辆</small></div></div><div class="product-chart-title">月度产量 <span>单位：万辆</span></div><svg class="product-spark" viewBox="0 0 360 98" role="img" aria-label="${p.title}一至十月月度产量趋势"><line x1="16" y1="73" x2="354" y2="73" stroke="#dce4ef"/>${bars}</svg><div class="product-chart-title product-top-title">YTD车型 TOP 5 <span>单位：万辆</span></div><div class="product-models">${rows}</div><a class="product-image-credit" href="${p.imageSource}" target="_blank" rel="noopener noreferrer">图片来源与车型信息 <i class="fa fa-external-link"></i></a></div></article>`
+      }).join('');
+      root.innerHTML=`<div class="product-summary-grid">${productData.map(p=>`<div class="product-summary"><span>${p.key}</span><strong>${(p.total/10000).toFixed(2)}<small>万辆</small></strong></div>`).join('')}</div><div class="product-cards-grid">${cards}</div><div class="product-data-note">数据：同目录 VET YTD 工作簿，累计区间 2026 年 1—10 月；统计对象为工作簿已匹配的车型记录。UWB 中另有 Hongqi Tiangong08 的 2,901 辆标记为 Potential，未计入确认值，待车型配置核实。图片链接至车型图片来源页。</div>`;
+    }
+    const navData=document.getElementById('navMarketData'), navNews=document.getElementById('navNews'), navProduct=document.getElementById('navProductAnalysis'), navCompetition=document.getElementById('navProductCompetition');
+    const newsHero=document.getElementById('newsHero'), newsToolbar=document.querySelector('.toolbar'), newsFeed=document.getElementById('newsFeed');
+    const marketSection=document.getElementById('marketDataView'), productSection=document.getElementById('productAnalysisView'), competitionSection=document.getElementById('productCompetitionView');
+    let renderProductCompetition;
+    function showView(view){const market=view==='market',product=view==='product',competition=view==='competition';document.getElementById('hero').hidden=true;document.getElementById('dashboardShell').classList.remove('dashboard-hidden');document.body.classList.remove('welcome-open');document.body.classList.add('dashboard-open');newsHero.classList.toggle('view-hidden',market||product||competition);newsToolbar.classList.toggle('view-hidden',market||product||competition);newsFeed.classList.toggle('view-hidden',market||product||competition);marketSection.classList.toggle('view-hidden',!market);productSection.classList.toggle('view-hidden',!product);competitionSection.classList.toggle('view-hidden',!competition);navNews.classList.toggle('active',!market&&!product&&!competition);navData.classList.toggle('active',market);navProduct.classList.toggle('active',product);navCompetition.classList.toggle('active',competition);if(market)renderMarket(document.querySelector('#marketTabs button.active')?.dataset.market||'total');if(product)renderProductAnalysis();if(competition)document.getElementById('productCompetitionContent').innerHTML=renderProductCompetition();}
+    navData.addEventListener('click',e=>{e.preventDefault();showView('market');history.replaceState(null,'','#marketDataView')});
+    navNews.addEventListener('click',e=>{e.preventDefault();showView('news');history.replaceState(null,'','#newsView')});
+    navProduct.addEventListener('click',e=>{e.preventDefault();showView('product');history.replaceState(null,'','#productAnalysisView')});
+    navCompetition.addEventListener('click',e=>{e.preventDefault();showView('competition');history.replaceState(null,'','#productCompetitionView')});
+    document.addEventListener('click',e=>{if(!e.target.closest('[data-open-oem]'))return;e.preventDefault();showView('market');document.querySelector('#marketTabs [data-market="oem"]').click();history.replaceState(null,'','#marketDataView');document.getElementById('marketDataView').scrollIntoView({block:'start'});});
+
+    const INITIAL_MARKET_DATA={"years":[2025,2026],"production":{"2025":{"PV":{"Jan":2150804,"Feb":1785419,"Mar":2574467,"Apr":2256517,"May":2312965,"Jun":2440586,"Jul":2293252,"Aug":2500128,"Sep":2899616,"Oct":2994821,"Nov":3143612,"Dec":2901977},"CV":{"Jan":298813,"Feb":317590,"Mar":431366,"Apr":362252,"May":335571,"Jun":353519,"Jul":297832,"Aug":315285,"Sep":376186,"Oct":363895,"Nov":387967,"Dec":416499}},"2026":{"PV":{"Jan":2061724,"Feb":1399699,"Mar":2446297,"Apr":2196761,"May":2241372,"Jun":2372823,"Jul":2245801,"Aug":2368678,"Sep":2625826,"Oct":0,"Nov":0,"Dec":0},"CV":{"Jan":388141,"Feb":272746,"Mar":470583,"Apr":378028,"May":375024,"Jun":387241,"Jul":327598,"Aug":315050,"Sep":363748,"Oct":0,"Nov":0,"Dec":0}}},"export":{"2025":{"PV":{"Jan":395400,"Feb":370599,"Mar":410393,"Apr":431035,"May":467759,"Jun":501868,"Jul":499453,"Aug":532897,"Sep":559637,"Oct":571406,"Nov":623595,"Dec":669455},"CV":{"Jan":74884,"Feb":70412,"Mar":96330,"Apr":85789,"May":83409,"Jun":90357,"Jul":75909,"Aug":78420,"Sep":92534,"Oct":94162,"Nov":104059,"Dec":111617}},"2026":{"PV":{"Jan":588887,"Feb":585522,"Mar":748499,"Apr":795517,"May":809443,"Jun":904509,"Jul":922218,"Aug":890290,"Sep":919108,"Oct":0,"Nov":0,"Dec":0},"CV":{"Jan":92575,"Feb":86702,"Mar":126604,"Apr":105953,"May":120127,"Jun":132522,"Jul":121152,"Aug":120196,"Sep":133496,"Oct":0,"Nov":0,"Dec":0}}},"fuelProduction":{"2025":{"PV":{"Jan":{"ICE":1102361,"BEV":589928,"Hybrid":458515,"Other":0},"Feb":{"ICE":889700,"BEV":490887,"Hybrid":404832,"Other":0},"Mar":{"ICE":1285060,"BEV":753857,"Hybrid":535550,"Other":0},"Apr":{"ICE":1013578,"BEV":765856,"Hybrid":477083,"Other":0},"May":{"ICE":1036409,"BEV":752281,"Hybrid":524275,"Other":0},"Jun":{"ICE":1150906,"BEV":753036,"Hybrid":536644,"Other":0},"Jul":{"ICE":1026353,"BEV":741039,"Hybrid":525860,"Other":0},"Aug":{"ICE":1099726,"BEV":822494,"Hybrid":577908,"Other":0},"Sep":{"ICE":1263441,"BEV":969093,"Hybrid":667082,"Other":0},"Oct":{"ICE":1213752,"BEV":1047938,"Hybrid":733131,"Other":0},"Nov":{"ICE":1271188,"BEV":1090789,"Hybrid":781635,"Other":0},"Dec":{"ICE":1185206,"BEV":1017357,"Hybrid":699414,"Other":0}},"CV":{"Jan":{"ICE":0,"BEV":0,"Hybrid":0,"Other":298813},"Feb":{"ICE":0,"BEV":0,"Hybrid":0,"Other":317590},"Mar":{"ICE":0,"BEV":0,"Hybrid":0,"Other":431366},"Apr":{"ICE":0,"BEV":0,"Hybrid":0,"Other":362252},"May":{"ICE":0,"BEV":0,"Hybrid":0,"Other":335571},"Jun":{"ICE":0,"BEV":0,"Hybrid":0,"Other":353519},"Jul":{"ICE":0,"BEV":0,"Hybrid":0,"Other":297832},"Aug":{"ICE":0,"BEV":0,"Hybrid":0,"Other":315285},"Sep":{"ICE":0,"BEV":0,"Hybrid":0,"Other":376186},"Oct":{"ICE":0,"BEV":0,"Hybrid":0,"Other":363895},"Nov":{"ICE":0,"BEV":0,"Hybrid":0,"Other":387967},"Dec":{"ICE":0,"BEV":0,"Hybrid":0,"Other":416499}}},"2026":{"PV":{"Jan":{"ICE":996229,"BEV":593613,"Hybrid":471882,"Other":0},"Feb":{"ICE":663987,"BEV":410850,"Hybrid":324862,"Other":0},"Mar":{"ICE":1164627,"BEV":734182,"Hybrid":547488,"Other":0},"Apr":{"ICE":845398,"BEV":779301,"Hybrid":572062,"Other":0},"May":{"ICE":688550,"BEV":938941,"Hybrid":613881,"Other":0},"Jun":{"ICE":764913,"BEV":983389,"Hybrid":624521,"Other":0},"Jul":{"ICE":667904,"BEV":992015,"Hybrid":585882,"Other":0},"Aug":{"ICE":687319,"BEV":1057463,"Hybrid":623896,"Other":0},"Sep":{"ICE":776804,"BEV":1146782,"Hybrid":702240,"Other":0},"Oct":{"ICE":0,"BEV":0,"Hybrid":0,"Other":0},"Nov":{"ICE":0,"BEV":0,"Hybrid":0,"Other":0},"Dec":{"ICE":0,"BEV":0,"Hybrid":0,"Other":0}},"CV":{"Jan":{"ICE":0,"BEV":0,"Hybrid":0,"Other":388141},"Feb":{"ICE":0,"BEV":0,"Hybrid":0,"Other":272746},"Mar":{"ICE":0,"BEV":0,"Hybrid":0,"Other":470583},"Apr":{"ICE":0,"BEV":0,"Hybrid":0,"Other":378028},"May":{"ICE":0,"BEV":0,"Hybrid":0,"Other":375024},"Jun":{"ICE":0,"BEV":0,"Hybrid":0,"Other":387241},"Jul":{"ICE":0,"BEV":0,"Hybrid":0,"Other":327598},"Aug":{"ICE":0,"BEV":0,"Hybrid":0,"Other":315050},"Sep":{"ICE":0,"BEV":0,"Hybrid":0,"Other":363748},"Oct":{"ICE":0,"BEV":0,"Hybrid":0,"Other":0},"Nov":{"ICE":0,"BEV":0,"Hybrid":0,"Other":0},"Dec":{"ICE":0,"BEV":0,"Hybrid":0,"Other":0}}}},"fuelExport":{"2025":{"PV":{"Jan":{"ICE":247230,"NEV":148170,"Other":0},"Feb":{"ICE":241794,"NEV":128804,"Other":1},"Mar":{"ICE":256503,"NEV":153890,"Other":0},"Apr":{"ICE":233613,"NEV":197422,"Other":0},"May":{"ICE":254106,"NEV":213653,"Other":0},"Jun":{"ICE":292525,"NEV":209343,"Other":0},"Jul":{"ICE":267110,"NEV":232343,"Other":0},"Aug":{"ICE":304693,"NEV":228204,"Other":0},"Sep":{"ICE":328251,"NEV":231386,"Other":0},"Oct":{"ICE":304480,"NEV":266926,"Other":0},"Nov":{"ICE":315289,"NEV":308306,"Other":0},"Dec":{"ICE":330120,"NEV":339335,"Other":0}},"CV":{"Jan":{"ICE":67724,"NEV":6512,"Other":648},"Feb":{"ICE":62941,"NEV":6920,"Other":551},"Mar":{"ICE":86288,"NEV":9248,"Other":794},"Apr":{"ICE":75591,"NEV":9866,"Other":332},"May":{"ICE":74446,"NEV":7943,"Other":1020},"Jun":{"ICE":82184,"NEV":8173,"Other":0},"Jul":{"ICE":69471,"NEV":5167,"Other":1271},"Aug":{"ICE":72333,"NEV":4353,"Other":1734},"Sep":{"ICE":86105,"NEV":5389,"Other":1040},"Oct":{"ICE":86505,"NEV":6497,"Other":1160},"Nov":{"ICE":96502,"NEV":6768,"Other":789},"Dec":{"ICE":105051,"NEV":5843,"Other":723}}},"2026":{"PV":{"Jan":{"ICE":280539,"NEV":306948,"Other":1400},"Feb":{"ICE":274358,"NEV":309462,"Other":1702},"Mar":{"ICE":348759,"NEV":397140,"Other":2600},"Apr":{"ICE":341013,"NEV":453047,"Other":1457},"May":{"ICE":341940,"NEV":466103,"Other":1400},"Jun":{"ICE":365058,"NEV":538047,"Other":1404},"Jul":{"ICE":353727,"NEV":567376,"Other":1115},"Aug":{"ICE":349496,"NEV":540190,"Other":604},"Sep":{"ICE":331801,"NEV":587007,"Other":300},"Oct":{"ICE":0,"NEV":0,"Other":0},"Nov":{"ICE":0,"NEV":0,"Other":0},"Dec":{"ICE":0,"NEV":0,"Other":0}},"CV":{"Jan":{"ICE":85629,"NEV":6423,"Other":523},"Feb":{"ICE":80571,"NEV":5197,"Other":934},"Mar":{"ICE":118402,"NEV":7427,"Other":775},"Apr":{"ICE":95615,"NEV":9719,"Other":619},"May":{"ICE":107301,"NEV":11761,"Other":1065},"Jun":{"ICE":117884,"NEV":13146,"Other":1492},"Jul":{"ICE":107413,"NEV":12692,"Other":1047},"Aug":{"ICE":107920,"NEV":11304,"Other":972},"Sep":{"ICE":117002,"NEV":15235,"Other":1259},"Oct":{"ICE":0,"NEV":0,"Other":0},"Nov":{"ICE":0,"NEV":0,"Other":0},"Dec":{"ICE":0,"NEV":0,"Other":0}}}},"oem":{"COEM|BAIC":{"2025":{"ICE":56625,"BEV":100378,"Hybrid":64680},"2026":{"ICE":69083,"Hybrid":58273,"BEV":149913}},"IOEM|Benz":{"2025":{"ICE":358051,"Hybrid":2177,"BEV":34640},"2026":{"ICE":236203,"Hybrid":5308,"BEV":41111}},"IOEM|BMW":{"2025":{"ICE":372182,"BEV":97941},"2026":{"ICE":297676,"BEV":69038,"Hybrid":0}},"COEM|BYD":{"2025":{"BEV":1580561,"Hybrid":1590905},"2026":{"BEV":1638507,"Hybrid":1449275}},"COEM|Changan":{"2025":{"Hybrid":255955,"ICE":592504,"BEV":331145},"2026":{"Hybrid":120618,"ICE":343086,"BEV":407680}},"COEM|Chery":{"2025":{"BEV":206563,"ICE":1330204,"Hybrid":406607},"2026":{"BEV":332550,"ICE":1171435,"Hybrid":608588}},"COEM|DFMC":{"2025":{"Hybrid":127747,"ICE":62594,"BEV":149993},"2026":{"Hybrid":106162,"ICE":46185,"BEV":134013}},"COEM|EV-Leapmotor":{"2025":{"BEV":309766,"Hybrid":76559},"2026":{"BEV":573073,"Hybrid":103638}},"COEM|EV-Lixiang":{"2025":{"BEV":27884,"Hybrid":259774},"2026":{"BEV":177695,"Hybrid":107324}},"COEM|EV-NIO":{"2025":{"BEV":208198},"2026":{"BEV":311063}},"COEM|EV-Hozon":{"2025":{"Hybrid":158,"BEV":582},"2026":{"BEV":0,"Hybrid":0}},"IOEM|EV-Jemmell":{"2025":{"BEV":4084},"2026":{"BEV":877}},"IOEM|EV-Skyworth":{"2025":{"BEV":1856},"2026":{"BEV":1207}},"COEM|EV-SitechDEV":{"2025":{"BEV":1270},"2026":{"BEV":396}},"COEM|EV-Polestones":{"2025":{"Hybrid":10868},"2026":{"Hybrid":20428}},"COEM|EV-Modern":{"2026":{"BEV":0}},"IOEM|EV-SitechDEV":{"2026":{"BEV":0}},"IOEM|EV-Tesla":{"2025":{"BEV":602701},"2026":{"BEV":736456}},"COEM|EV-Xiaomi":{"2025":{"BEV":280594},"2026":{"BEV":272679,"Hybrid":19193}},"COEM|EV-Xpeng":{"2025":{"BEV":328117},"2026":{"BEV":241600,"Hybrid":41100}},"COEM|FAW":{"2025":{"BEV":168909,"ICE":247426,"Hybrid":61092},"2026":{"BEV":101847,"ICE":134792,"Hybrid":48439}},"IOEM|Ford":{"2025":{"ICE":203135,"BEV":65,"Hybrid":31211},"2026":{"ICE":171541,"BEV":67,"Hybrid":27570}},"COEM|Foton":{"2025":{"BEV":3590,"ICE":2677,"Hybrid":1},"2026":{"BEV":4322,"ICE":2074,"Hybrid":53}},"COEM|GAC":{"2025":{"ICE":172215,"BEV":195028,"Hybrid":69434},"2026":{"ICE":154710,"Hybrid":100761,"BEV":275812}},"COEM|Geely":{"2025":{"BEV":856838,"ICE":1135200,"Hybrid":396819},"2026":{"BEV":864044,"Hybrid":602512,"ICE":887768}},"COEM|GWM":{"2025":{"Hybrid":264077,"ICE":487702,"BEV":29842},"2026":{"Hybrid":248833,"ICE":550010,"BEV":39047}},"IOEM|Honda":{"2025":{"BEV":14492,"Hybrid":57989,"ICE":414318},"2026":{"BEV":4277,"ICE":202501,"Hybrid":40445}},"IOEM|Hyundai":{"2025":{"ICE":326882,"BEV":7098,"Hybrid":6748},"2026":{"ICE":306182,"BEV":10993,"Hybrid":10514}},"COEM|JAC":{"2025":{"BEV":9330,"ICE":87653,"Hybrid":7160},"2026":{"BEV":5620,"ICE":63562,"Hybrid":12214}},"COEM|JMC":{"2025":{"BEV":24486,"ICE":152},"2026":{"ICE":96,"BEV":11799}},"IOEM|Mazda":{"2025":{"BEV":14289,"Hybrid":9178,"ICE":36157},"2026":{"BEV":37718,"Hybrid":3880,"ICE":42040}},"IOEM|Nissan":{"2025":{"BEV":63503,"ICE":368069,"Hybrid":2102},"2026":{"BEV":60445,"ICE":249964,"Hybrid":40076}},"COEM|BAW":{"2025":{"ICE":23207,"BEV":6204,"Hybrid":0},"2026":{"ICE":25377,"BEV":4550,"Hybrid":182}},"IOEM|SHINERAY":{"2025":{"BEV":10826,"ICE":11340,"Hybrid":719},"2026":{"BEV":11543,"ICE":3220,"Hybrid":91}},"COEM|Brilliance":{"2025":{"ICE":30798},"2026":{"ICE":10712}},"IOEM|TATA":{"2025":{"ICE":18053},"2026":{"ICE":3709,"Hybrid":2377}},"COEM|Haima":{"2025":{"BEV":75,"ICE":10107},"2026":{"BEV":25,"ICE":2523}},"IOEM|LETIN":{"2025":{"BEV":72},"2026":{"BEV":0}},"COEM|Isuzu":{"2025":{"ICE":87},"2026":{"ICE":368}},"IOEM|Weichai":{"2025":{"ICE":666},"2026":{"ICE":4645,"BEV":18}},"COEM|Victory":{"2025":{"ICE":438},"2026":{"ICE":158}},"IOEM|BAIC":{"2025":{"ICE":50},"2026":{"BEV":0,"ICE":0}},"IOEM|Linktour":{"2025":{"BEV":727},"2026":{"BEV":3239,"ICE":0}},"COEM|Dayun":{"2026":{"BEV":0}},"COEM|Soueast":{"2026":{"BEV":0}},"COEM|Fujian":{"2026":{"ICE":0}},"IOEM|Lark":{"2026":{"ICE":0}},"COEM|Others":{"2026":{"BEV":135}},"COEM|SAIC":{"2025":{"BEV":139185,"ICE":433079,"Hybrid":86153},"2026":{"BEV":367661,"ICE":277997,"Hybrid":302354}},"COEM|Seres":{"2025":{"Hybrid":273433,"BEV":35974,"ICE":14815},"2026":{"Hybrid":157604,"BEV":99817,"ICE":10003}},"IOEM|SGM":{"2025":{"ICE":324501,"BEV":12110,"Hybrid":48469},"2026":{"ICE":247267,"Hybrid":86421,"BEV":6442}},"COEM|SGMW":{"2025":{"Hybrid":33482,"ICE":378175,"BEV":627651},"2026":{"Hybrid":98854,"ICE":259117,"BEV":486506}},"IOEM|Stellantis":{"2025":{"ICE":33993,"Hybrid":6,"BEV":5210},"2026":{"ICE":27592,"Hybrid":0,"BEV":8099}},"IOEM|Toyota":{"2025":{"Hybrid":559159,"ICE":506855,"BEV":76321},"2026":{"ICE":303761,"Hybrid":588485,"BEV":113014}},"IOEM|VW":{"2025":{"BEV":70373,"ICE":1827624,"Hybrid":5087},"2026":{"BEV":31638,"ICE":1150374,"Hybrid":55142}}}};
+    let marketData=INITIAL_MARKET_DATA;
+    const monthNames=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const monthLabels=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const colors={2025:'#8dbaf0',2026:'#0a4da6',ICE:'#bfd6f6',NEV:'#0a4da6',Other:'#d0e1f8',BEV:'#0a4da6',Hybrid:'#5c9be6',Heavy:'#0a4da6',Medium:'#8dbaf0'};
+    const fmt=n=>Math.round(Number(n)||0).toLocaleString('en-US');
+    const short=n=>{n=Number(n)||0;return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(0)+'k':String(Math.round(n))};
+    function latestMonth(data){const y=String(data.years.slice(-1)[0]);let latest=0;for(let i=0;i<12;i++){const m=monthNames[i];const pv=(data.production?.[y]?.PV?.[m]||0)+(data.production?.[y]?.CV?.[m]||0);if(pv>0)latest=i+1}return latest||9}
+    function ytd(data,year,seg,kind){const end=latestMonth(data);let total=0;for(let i=0;i<end;i++)total+=data[kind]?.[year]?.[seg]?.[monthNames[i]]||0;return total}
+    function makeSvgChart(title,months,years,values,stackKeys,stackColors,unit='辆'){
+      const W=1020,H=350,left=54,right=20,top=38,bottom=45,plotH=235,plotW=W-left-right;let max=1;
+      for(const m of months)for(const y of years)max=Math.max(max,(values[m]?.[y]||[]).reduce((a,b)=>a+(+b||0),0));
+      max=Math.ceil(max/4)*4;const step=plotW/months.length,barW=Math.min(19,step*.19),gap=4;
+      let out=`<svg viewBox="0 0 ${W} ${H}" class="w-full monthly-chart" role="img" aria-label="${title}"><title>${title}</title>`;
+      for(let t=0;t<=4;t++){const y=top+plotH-t*plotH/4;const val=max*t/4;out+=`<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="#dde5f0" ${t<4?'stroke-dasharray="2 5"':''}/><text x="${left-8}" y="${y+4}" text-anchor="end" fill="#9aa8bd" font-size="10">${short(val)}</text>`}
+      months.forEach((m,mi)=>{const cx=left+step*(mi+.5);years.forEach((year,yi)=>{const x=cx+(yi===0?-barW-gap/2:gap/2);let base=0;const vals=values[m]?.[year]||[];vals.forEach((v,ki)=>{const h=(+v||0)/max*plotH;if(h>0){const y=top+plotH-base-h;const col=stackKeys.length===1?(colors[year]||stackColors[ki]||'#bfd6f6'):(stackColors[ki]||'#bfd6f6');out+=`<rect x="${x}" y="${y}" width="${barW}" height="${Math.max(1,h)}" rx="2" fill="${col}"><title>${m} ${year} ${stackKeys[ki]}: ${fmt(v)} ${unit}</title></rect>`;if(h>25)out+=`<text x="${x+barW/2}" y="${y+h/2+3}" text-anchor="middle" fill="${['ICE','其他'].includes(stackKeys[ki])?'#06142e':'#fff'}" font-size="9" font-weight="600">${short(v)}</text>`;base+=h}});const total=vals.reduce((a,b)=>a+(+b||0),0);if(total){const y=top+plotH-total/max*plotH-5;out+=`<text x="${x+barW/2}" y="${Math.max(14,y)}" text-anchor="middle" fill="#55667f" font-size="9" font-weight="600">${short(total)}</text>`}});out+=`<text x="${cx}" y="${top+plotH+24}" text-anchor="middle" fill="#06142e" font-size="12">${monthLabels[mi]}</text>`});
+      out+=`<line x1="${left}" y1="${top+plotH}" x2="${W-right}" y2="${top+plotH}" stroke="#55667f" stroke-width="1.2"/>`;
+      let lx=left;years.forEach(y=>{out+=`<rect x="${lx}" y="${H-16}" width="12" height="12" fill="${colors[y]||'#55667f'}"/><text x="${lx+17}" y="${H-6}" fill="#55667f" font-size="11">${y}</text>`;lx+=57});stackKeys.forEach((k,i)=>{out+=`<rect x="${lx}" y="${H-16}" width="12" height="12" fill="${stackColors[i]}"/><text x="${lx+17}" y="${H-6}" fill="#55667f" font-size="11">${k}</text>`;lx+=Math.max(60,k.length*8+25)});
+      return `<article class="note-card overflow-hidden p-4 sm:p-6"><div class="mb-3 flex items-start justify-between gap-3"><h3 class="text-sm font-semibold">${title}</h3><span class="mono shrink-0 text-[10px] text-[#9aa8bd]">${unit}</span></div><div class="overflow-x-auto">${out}</div></article>`;
+    }
+    function monthlyValues(data,seg,metric,years,months){const vals={};months.forEach(m=>{vals[m]={};years.forEach(y=>{const prod=data.production?.[y]?.[seg]?.[m]||0,exp=data.export?.[y]?.[seg]?.[m]||0;if(metric==='production'){const row=data.fuelProduction?.[y]?.[seg]?.[m]||{};vals[m][y]=[row.ICE||0,(row.BEV||0)+(row.Hybrid||0),row.Other||Math.max(0,prod-(row.ICE||0)-(row.BEV||0)-(row.Hybrid||0))]}else if(metric==='export'){const row=data.fuelExport?.[y]?.[seg]?.[m]||{};vals[m][y]=[row.ICE||0,row.NEV||0,row.Other||Math.max(0,exp-(row.ICE||0)-(row.NEV||0))]}else{const p=data.fuelProduction?.[y]?.[seg]?.[m]||{},e=data.fuelExport?.[y]?.[seg]?.[m]||{};const domestic=Math.max(0,prod-exp),ice=Math.max(0,(p.ICE||0)-(e.ICE||0)),nev=Math.max(0,(p.BEV||0)+(p.Hybrid||0)-(e.NEV||0));vals[m][y]=[ice,nev,Math.max(0,domestic-ice-nev)]}})});return vals}
+    function renderMonthly(seg){const years=marketData.years.slice(-2).map(String),end=latestMonth(marketData),months=monthNames.slice(0,end);const label=seg==='PV'?'乘用车 LV':seg==='CV'?'商用车 MHCV':'中国汽车';const panels=[];for(const [metric,title] of [['production',`${label}月度产量`],['export',`${label}月度出口`],['domestic',`${label}月度国内量`]]){const keys=metric==='production'?['ICE','NEV','其他']:metric==='export'?['ICE','NEV','其他']:['ICE','NEV','其他'];panels.push(makeSvgChart(title,months,years,monthlyValues(marketData,seg,metric,years,months),keys,[colors.ICE,colors.NEV,colors.Other]))}return panels.join('')}
+    function renderOEMLegacy(){const years=marketData.years.slice(-2).map(String),end=latestMonth(marketData),groups=Object.entries(marketData.oem||{}).map(([key,yearsData])=>({key,vals:years.map(y=>{const row=yearsData[y]||{};return ['BEV','Hybrid','ICE'].map(k=>row[k]||0)} )}));groups.sort((a,b)=>(b.vals[1]||[]).reduce((x,y)=>x+y,0)-(a.vals[1]||[]).reduce((x,y)=>x+y,0));const top=groups.slice(0,12);const W=1040,H=460,left=110,right=22,topY=24,rowH=32,max=Math.max(1,...top.flatMap(g=>g.vals.map(a=>a.reduce((x,y)=>x+y,0)))),plotW=W-left-right;let svg=`<svg viewBox="0 0 ${W} ${H}" class="w-full min-w-[760px]" role="img" aria-label="乘用车OEM产量按动力类型"><title>乘用车 OEM YTD 产量</title>`;top.forEach((g,i)=>{const y=topY+i*rowH;const label=g.key.replace('|',' · ');svg+=`<text x="${left-10}" y="${y+12}" text-anchor="end" fill="#06142e" font-size="10">${label}</text>`;g.vals.forEach((arr,yi)=>{let x=left,barY=y+yi*10,wTotal=arr.reduce((a,b)=>a+b,0)/max*plotW*.95;arr.forEach((v,ki)=>{const w=v/max*plotW*.95;if(w>0){svg+=`<rect x="${x}" y="${barY}" width="${Math.max(1,w)}" height="8" fill="${[colors.BEV,colors.Hybrid,colors.ICE][ki]}"><title>${label} ${years[yi]} ${['BEV','Hybrid','ICE'][ki]} ${fmt(v)}</title></rect>`;x+=w}});svg+=`<text x="${Math.min(W-right-2,left+wTotal+4)}" y="${barY+7}" fill="#55667f" font-size="9">${short(arr.reduce((a,b)=>a+b,0))} · ${years[yi]}</text>`})});svg+='</svg>';return `<article class="note-card overflow-hidden p-4 sm:p-6"><div class="mb-3 flex flex-wrap items-end justify-between gap-3"><div><h3 class="text-sm font-semibold">乘用车 OEM 产量 · 动力类型构成</h3><p class="mt-1 text-[11px] text-[#9aa8bd]">按最新年度 YTD 排序，展示前 12 个 C/I / Key Account</p></div><span class="mono text-[10px] text-[#9aa8bd]">单位：辆（图内缩写 M/k）</span></div><div class="overflow-x-auto">${svg}</div><div class="mt-3 flex flex-wrap gap-4 text-[11px] text-[#55667f]"><span><i class="mr-1 inline-block h-2.5 w-2.5 bg-[#0a4da6]"></i>BEV</span><span><i class="mr-1 inline-block h-2.5 w-2.5 bg-[#5c9be6]"></i>Hybrid</span><span><i class="mr-1 inline-block h-2.5 w-2.5 bg-[#bfd6f6]"></i>ICE</span></div></article>`}
+    function renderMarket(key='total'){const panel=document.getElementById('marketPanel');if(key==='total')panel.innerHTML=renderMonthly('ALL');else if(key==='PV'||key==='CV')panel.innerHTML=renderMonthly(key);else panel.innerHTML=renderOEMLegacy();const years=marketData.years.slice(-2).map(String),end=latestMonth(marketData);document.getElementById('marketPeriod').textContent=`CAAM · ${years[0]} / ${years[1]} · 1—${end}月 · 产量口径 · 单位：辆`}
+    document.getElementById('marketTabs').addEventListener('click',e=>{const b=e.target.closest('[data-market]');if(!b)return;document.querySelectorAll('#marketTabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});renderMarket(b.dataset.market)});
+
+    function parseWorkbook(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(new Error('文件读取失败'));reader.onload=e=>{try{if(!window.XLSX)throw new Error('Excel解析库加载失败，请检查网络后刷新页面');const wb=XLSX.read(e.target.result,{type:'array'});const toRows=name=>{const ws=wb.Sheets[name];if(!ws)throw new Error(`缺少工作表：${name}`);return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null})};const rows=toRows('Pro&Sales'),headers=rows[0].map(v=>String(v??'').replace(/\s+/g,' ').trim()),ix=Object.fromEntries(headers.map((h,i)=>[h,i]));const required=['C_PV/CV','Weight','C/I','Key Account','FT 2','Fuel Type','C_Year','C_Pro./Sales'];for(const h of required)if(ix[h]===undefined)throw new Error(`Pro&Sales 缺少字段：${h}`);const years=[...new Set(rows.slice(1).map(r=>Number(String(r[ix['C_Year']]||'').replace(/\D/g,''))).filter(Number.isFinite))].sort((a,b)=>a-b).slice(-2).map(String);if(years.length<2)throw new Error('未找到至少两个年度的 Pro&Sales 数据');const production={},fuelProduction={},fuelTypeYtd={},oem={};for(const y of years){production[y]={PV:Object.fromEntries(monthNames.map(m=>[m,0])),CV:Object.fromEntries(monthNames.map(m=>[m,0]))};fuelProduction[y]={PV:{},CV:{}};monthNames.forEach(m=>{fuelProduction[y].PV[m]={ICE:0,BEV:0,Hybrid:0,Other:0};fuelProduction[y].CV[m]={ICE:0,BEV:0,Hybrid:0,Other:0}})}for(const r of rows.slice(1)){if(r[ix['C_Pro./Sales']]!=='Pro.')continue;const y=String(Number(String(r[ix['C_Year']]||'').replace(/\D/g,''))),seg=r[ix['C_PV/CV']];if(!years.includes(y)||!production[y][seg])continue;const fuel=String(r[ix['FT 2']]||'Other');for(const m of monthNames){const c=ix[m];if(c===undefined)continue;const v=Number(r[c])||0;production[y][seg][m]+=v;const bucket=fuel==='ICE'?'ICE':fuel==='BEV'?'BEV':fuel==='Hybrid'?'Hybrid':'Other';fuelProduction[y][seg][m][bucket]+=v}}const limit=latestMonth({years,production});for(const y of years){fuelTypeYtd[y]={PV:{production:{ICE:0,FHEV:0,xHEV:0,BEV:0},export:{ICE:0,FHEV:0,xHEV:0,BEV:0}}}}for(const r of rows.slice(1)){if(r[ix['C_Pro./Sales']]!=='Pro.'||r[ix['C_PV/CV']]!=='PV')continue;const y=String(Number(String(r[ix['C_Year']]||'').replace(/\D/g,'')));if(!years.includes(y))continue;const fuel=String(r[ix['Fuel Type']]||'');const bucket=fuel==='ICE'?'ICE':fuel==='BEV'?'BEV':fuel==='FHEV'?'FHEV':['PHEV','REEV','48V'].includes(fuel)?'xHEV':null;if(bucket)for(const m of monthNames.slice(0,limit))fuelTypeYtd[y].PV.production[bucket]+=Number(r[ix[m]])||0}for(const r of rows.slice(1)){if(r[ix['C_Pro./Sales']]!=='Pro.'||r[ix['C_PV/CV']]!=='PV')continue;const y=String(Number(String(r[ix['C_Year']]||'').replace(/\D/g,'')));if(!years.includes(y))continue;const fuelKey=String(r[ix['FT 2']]||'');if(!['BEV','Hybrid','ICE'].includes(fuelKey))continue;const key=`${r[ix['C/I']]||'Other'}|${r[ix['Key Account']]||'Other'}`;oem[key]??={};oem[key][y]??={BEV:0,Hybrid:0,ICE:0};for(const m of monthNames.slice(0,limit))oem[key][y][fuelKey]+=Number(r[ix[m]])||0}
+const exRows=toRows('Export_by fuel type'),eh=Object.fromEntries(exRows[0].map((v,i)=>[String(v??'').trim(),i]));const exportData={},fuelExport={};for(const y of years){exportData[y]={PV:Object.fromEntries(monthNames.map(m=>[m,0])),CV:Object.fromEntries(monthNames.map(m=>[m,0]))};fuelExport[y]={PV:{},CV:{}};for(const seg of ['PV','CV'])for(const m of monthNames)fuelExport[y][seg][m]={ICE:0,NEV:0,Other:0}}for(const r of exRows.slice(1)){const y=String(r[eh.C_Year]),seg=r[eh['C_PV/CV']];if(!years.includes(y)||!exportData[y][seg])continue;const fuel=String(r[eh['Fuel Type']]||'Other');if(seg==='PV'){const bucket=fuel.startsWith('ICE-')?'ICE':fuel==='BEV'?'BEV':fuel==='FHEV'?'FHEV':['PHEV','REEV','48V'].includes(fuel)?'xHEV':null;if(bucket)for(const m of monthNames.slice(0,limit))fuelTypeYtd[y].PV.export[bucket]+=Number(r[eh[m]])||0}for(const m of monthNames){const v=Number(r[eh[m]])||0;exportData[y][seg][m]+=v;const bucket=fuel.startsWith('ICE-')?'ICE':['BEV','PHEV','FHEV','FCEV'].includes(fuel)?'NEV':'Other';fuelExport[y][seg][m][bucket]+=v}}
+resolve({years,production,export:exportData,fuelProduction,fuelTypeYtd,fuelExport,oem,updatedAt:new Date().toLocaleDateString('zh-CN')})}catch(err){reject(err)}};reader.readAsArrayBuffer(file)})}
+    renderMarket('total');
+    // Restore the route after the data renderers have been initialized.
+</script>
+
+  
+<script>
+  (() => {
+    const months = monthNames;
+    // CAAM YTD202609 snapshot, Pro&Sales / Pro. / PV / Jan-Sep.
+    // Tentative grouping: xHEV = PHEV + REEV + 48V; FHEV remains separate.
+    INITIAL_MARKET_DATA.fuelTypeYtd = {
+      "2025": { PV: { production: { ICE: 9174543, FHEV: 742257, xHEV: 4658483, BEV: 6638471 }, export: { ICE: 2425825, FHEV: 78293, xHEV: 565832, BEV: 1099090 } } },
+      "2026": { PV: { production: { ICE: 6767020, FHEV: 996972, xHEV: 4558453, BEV: 7636536 }, export: { ICE: 2986691, FHEV: 255349, xHEV: 1514419, BEV: 2395552 } } }
+    };
+    const heavyMediumSeed = {
+      "2025": {
+        production: {
+          "Heavy CV": {Jan:80162,Feb:90584,Mar:123609,Apr:84555,May:89404,Jun:104766,Jul:86867,Aug:93834,Sep:108143},
+          "Medium CV": {Jan:13344,Feb:11637,Mar:15938,Apr:15154,May:13163,Jun:13467,Jul:12475,Aug:13252,Sep:16604}
+        },
+        export: {
+          "Heavy CV": {Jan:26168,Feb:24730,Mar:31325,Apr:28802,May:29694,Jun:33385,Jul:30405,Aug:30679,Sep:36247},
+          "Medium CV": {Jan:4467,Feb:2668,Mar:2959,Apr:2822,May:3087,Jun:3319,Jul:2923,Aug:3020,Sep:3040}
+        }
+      },
+      "2026": {
+        production: {
+          "Heavy CV": {Jan:113409,Feb:88538,Mar:142282,Apr:118101,May:114413,Jun:116434,Jul:92641,Aug:92456,Sep:104480},
+          "Medium CV": {Jan:16577,Feb:10904,Mar:17541,Apr:12979,May:19544,Jun:16113,Jul:12866,Aug:13443,Sep:15473}
+        },
+        export: {
+          "Heavy CV": {Jan:32612,Feb:33641,Mar:45173,Apr:37054,May:43978,Jun:49414,Jul:39491,Aug:41390,Sep:43356},
+          "Medium CV": {Jan:4829,Feb:3278,Mar:4792,Apr:5938,May:5022,Jun:5620,Jul:4467,Aug:4565,Sep:4574}
+        }
+      }
+    };
+    const forecastReference = [
+      ["2024",16.379707,0.981974,5.180755,7.623998,30.166434],
+      ["2025",15.591662,1.169689,5.973334,10.383318,33.118003],
+      ["26FC VET1",13.262500,1.101591,7.524803,11.254941,33.143835],
+      ["26FC VET2",12.164000,1.383000,6.647000,11.616000,31.810000],
+      ["26FC Sep",12.798727,1.344004,7.514153,10.983280,32.640164]
+    ];
+    INITIAL_MARKET_DATA.mhcv = heavyMediumSeed;
+    function addHeavyMediumTotals(data) {
+      data.mhcv = data.mhcv || heavyMediumSeed;
+      for (const y of data.years.map(String)) {
+        data.production[y].MHCV = {};
+        data.export[y].MHCV = {};
+        for (const m of months) {
+          data.production[y].MHCV[m] = ["Heavy CV","Medium CV"].reduce((sum,k)=>sum+(data.mhcv?.[y]?.production?.[k]?.[m]||0),0);
+          data.export[y].MHCV[m] = ["Heavy CV","Medium CV"].reduce((sum,k)=>sum+(data.mhcv?.[y]?.export?.[k]?.[m]||0),0);
+        }
+      }
+      return data;
+    }
+    if (!marketData?.mhcv) marketData = INITIAL_MARKET_DATA;
+    addHeavyMediumTotals(INITIAL_MARKET_DATA);
+    addHeavyMediumTotals(marketData);
+
+    // ===== 市场数据页月度核心指标（MONTHLY KPI）=====
+    // 规则：PPT 优先；PPT 缺项用同月中汽协材料/数据库补充；仅使用产量口径。
+    const KPI_SNAPSHOT = {
+      period: "2026年9月",
+      window: "YTD 1—9月",
+      base: "2025年1—9月",
+      source: "China Auto Market Update_Monthly_YTD202609（PPT）；缺项由中汽协9月材料及 CAAM YTD202609 数据库补充",
+      groups: [
+        { key: "OVERALL", cn: "Overall", sections: [
+          { cn: "总体汽车市场", items: [
+            { name: "Production", value: "2,323.7", unit: "万辆", yoy: "-4.4%", dir: "down", note: "PPT 总体产量，YTD 1—9月；Slide 4/6" },
+            { name: "Domestic*", value: "1,503.3", unit: "万辆", yoy: "-22%", dir: "down", note: "Production − Export；Domestic 为产量分配量，不是国内销量；PPT Slide 4/5" },
+            { name: "Export", value: "820.4", unit: "万辆", yoy: "+67%", dir: "up", note: "PPT 总体出口量；Slide 4/5" },
+            { name: "NEV Production", value: "1,260", unit: "万辆", yoy: "+12%", dir: "up", note: "PPT NEV 产量；Slide 4" },
+            { name: "Non-NEV Production", value: "1,063", unit: "万辆", yoy: "-19%", dir: "down", note: "PPT Non-NEV 产量；Slide 4" }
+          ] },
+          { cn: "PV", items: [
+            { name: "Production", value: "1,995.9", unit: "万辆", yoy: "-5.9%", dir: "down", note: "PPT PV 产量；Slide 6" },
+            { name: "Domestic*", value: "1,279.5", unit: "万辆", yoy: "-24.9%", dir: "down", note: "PV Production − PV Export；Export 取 CAAM YTD202609 数据库，国内值按公式派生" },
+            { name: "Export", value: "716.4", unit: "万辆", yoy: "+71.8%", dir: "up", note: "PPT 未单列纯 PV 出口；由 CAAM YTD202609 Export_by model 补充" }
+          ] },
+          { cn: "CV", items: [
+            { name: "Production", value: "327.8", unit: "万辆", yoy: "+6.1%", dir: "up", note: "PPT CV 产量；Slide 6" },
+            { name: "Domestic*", value: "223.9", unit: "万辆", yoy: "-4.3%", dir: "down", note: "CV Production − CV Export；Export 取 CAAM YTD202609 数据库，国内值按公式派生" },
+            { name: "Export", value: "103.9", unit: "万辆", yoy: "+38.9%", dir: "up", note: "PPT 未单列全 CV 出口；由 CAAM YTD202609 Export_by model 补充" }
+          ] }
+        ] },
+        { key: "LV", cn: "LV", items: [
+          { name: "Production", value: "2,212", unit: "万辆", yoy: "-5.1%", dir: "down", note: "PPT LV（PV+LCV）产量；Slide 9" },
+          { name: "Domestic*", value: "1,433", unit: "万辆", yoy: "-23%", dir: "down", note: "PPT LV 产量减出口；Slide 9" },
+          { name: "Export", value: "779", unit: "万辆", yoy: "+69%", dir: "up", note: "PPT LV 出口产量分配；Slide 9/10" },
+          { name: "NEV Production Share", value: "55.8", unit: "%", yoy: "+8.2pp", dir: "up", note: "按 PPT LV NEV/总产量计算；同比变化由同页 NEV、Non-NEV 产量及同比派生" }
+        ] },
+        { key: "MHCV", cn: "MHCV", items: [
+          { name: "Production", value: "111.8", unit: "万辆", yoy: "+13.3%", dir: "up", note: "PPT Heavy Duty（中重型）产量；Slide 24；由 Heavy CV + Medium CV 产量组成" },
+          { name: "Domestic*", value: "70.9", unit: "万辆", yoy: "+3%", dir: "up", note: "PPT Heavy Duty Production − Export；Slide 24/25" },
+          { name: "Export", value: "40.92", unit: "万辆", yoy: "+37%", dir: "up", note: "PPT Heavy Duty 出口；Slide 24/25" },
+          { name: "NEV Production Share", value: "23.3", unit: "%", yoy: "+6.0pp", dir: "up", note: "PPT M&H CV NEV 产量占比；由 261/(857+261) 与 171/(816+171) 计算，Slide 6" }
+        ] },
+        { key: "OEM", cn: "OEM", items: [
+          { name: "COEM Production Share", value: "73.2", unit: "%", yoy: "+3.8pp", dir: "up", note: "CAAM YTD202609 Pro&Sales：COEM 产量/汽车总产量；较 2025 同期计算。PPT 的 76.2% 为销量市场份额，未用于产量看板" }
+        ] }
+      ]
+    };
+    function renderKpiBoard(groupKey="OVERALL") {
+      const group=KPI_SNAPSHOT.groups.find(g=>g.key===groupKey);
+      if(!group) return "";
+      const cell=it=>'<div class="kpi-cell" title="'+it.note+'"><div class="kpi-name">'+it.name+'</div><div class="kpi-value">'+it.value+'<span class="unit">'+it.unit+'</span></div><div class="kpi-yoy '+it.dir+'">'+(it.dir==="up"?"▲ ":"▼ ")+it.yoy+'</div></div>';
+      let body='<div class="kpi-group"><div class="kpi-group-title">'+group.cn+'<span class="en">'+group.key+'</span></div>';
+      if(group.sections){
+        body+='<div class="kpi-sections">';
+        group.sections.forEach(section=>{body+='<section class="kpi-subgroup"><h3 class="kpi-subgroup-title">'+section.cn+'</h3><div class="kpi-cells">'+section.items.map(cell).join("")+'</div></section>';});
+        body+='</div>';
+      }else body+='<div class="kpi-cells">'+group.items.map(cell).join("")+'</div>';
+      body+='</div>';
+      return '<section id="kpiBoard" aria-label="'+group.cn+' YTD production indicators"><div class="kpi-board"><div class="kpi-head"><span class="kpi-title">'+(groupKey==="OVERALL"?"Overall · ":"")+ 'Monthly Production KPIs · '+KPI_SNAPSHOT.period+' ('+KPI_SNAPSHOT.window+')</span><span class="kpi-meta">YoY base '+KPI_SNAPSHOT.base+'</span></div><div class="kpi-groups">'+body+'</div><div class="kpi-note">Production basis only. Domestic* = Production − Export; it is not domestic sales. PPT takes priority where both sources report the same item; same-month CAAM material fills missing items. Sources: '+KPI_SNAPSHOT.source+'</div></div></section>';
+    }
+
+    function latestPeriod() { return latestMonth(marketData); }
+    function getMonthlyValue(data, year, segment, metric, month) {
+      let production = 0, exportValue = 0;
+      if (segment === "ALL") {
+        for (const s of ["PV","CV"]) {
+          production += data.production?.[year]?.[s]?.[month] || 0;
+          exportValue += data.export?.[year]?.[s]?.[month] || 0;
+        }
+      } else if (segment === "MHCV") {
+        production = data.production?.[year]?.MHCV?.[month] || 0;
+        exportValue = data.export?.[year]?.MHCV?.[month] || 0;
+      } else {
+        production = data.production?.[year]?.[segment]?.[month] || 0;
+        exportValue = data.export?.[year]?.[segment]?.[month] || 0;
+      }
+      return metric === "production" ? production : metric === "export" ? exportValue : production - exportValue;
+    }
+    function getYtdValue(data, year, segment, metric) {
+      let total = 0;
+      for (const m of months.slice(0,latestPeriod())) total += getMonthlyValue(data,year,segment,metric,m);
+      return total;
+    }
+    function percentText(current, prior) {
+      if (!prior) return current ? "新增" : "—";
+      const pct = (current/prior-1)*100;
+      return (pct>0?"+":"") + pct.toFixed(1) + "%";
+    }
+    function valueMillions(value, digits=2) { return (value/1000000).toFixed(digits) + " 百万辆"; }
+    function trendChart(segment, title) {
+      const years = marketData.years.slice(-2).map(String);
+      const end = latestPeriod();
+      const chartMonths = months.slice(0,end);
+      const rows = [["production","产量"],["export","出口"],["domestic","产量−出口"]];
+      return rows.map(([metric,label])=>{
+        const values={};
+        chartMonths.forEach(m=>{
+          values[m]={};
+          years.forEach(y=>{values[m][y]=[getMonthlyValue(marketData,y,segment,metric,m)]});
+        });
+        return makeSvgChart(title+" · "+label,chartMonths,years,values,[label],[colors.BEV],"辆");
+      }).join("");
+    }
+    function fuelProductionYtdCard() {
+      const years=marketData.years.slice(-2).map(String),prior=years[0],current=years[1],keys=["ICE","FHEV","xHEV","BEV"],metrics=[["production","Production"],["export","Export"],["domestic","Domestic*"]],colors={ICE:"#969696",FHEV:"#b8bbc3",xHEV:"#19b5c5",BEV:"#4f9a83"};
+      const source=marketData.fuelTypeYtd||INITIAL_MARKET_DATA.fuelTypeYtd;
+      const vals=Object.fromEntries(years.map(y=>{const d=source[y]?.PV||{};d.domestic=Object.fromEntries(keys.map(k=>[k,(d.production?.[k]||0)-(d.export?.[k]||0)]));return [y,d]}));
+      const total=(y,metric)=>keys.reduce((a,k)=>a+(vals[y][metric]?.[k]||0),0);
+      const charts=metrics.map(([metric,label])=>{
+        const max=Math.max(total(prior,metric),total(current,metric),1),growth=percentText(total(current,metric),total(prior,metric)),growthColor=growth.startsWith('-')?'#c8453a':'#16834a';
+        const bars=years.map((y,yi)=>{const d=vals[y][metric]||{},x=yi===0?40:112,bottom=137,barW=42,fullH=92;let accumulated=0;let rects='';keys.forEach(k=>{const v=d[k]||0;if(!v)return;const h=fullH*v/max,yy=bottom-accumulated-h;rects+='<rect x="'+x+'" y="'+yy+'" width="'+barW+'" height="'+h+'" fill="'+colors[k]+'"><title>'+y+' '+label+' · '+k+': '+(v/1000000).toFixed(2)+' Mn</title></rect>';if(h>15)rects+='<text x="'+(x+barW/2)+'" y="'+(yy+h/2+3)+'" text-anchor="middle" fill="#fff" font-size="8" font-weight="700">'+Math.round(v/total(y,metric)*100)+'%</text>';accumulated+=h});return rects+'<text x="'+(x+barW/2)+'" y="'+(bottom-accumulated-5)+'" text-anchor="middle" fill="#68758a" font-size="9">'+(total(y,metric)/1000000).toFixed(1)+'</text><text x="'+(x+barW/2)+'" y="152" text-anchor="middle" fill="#27364b" font-size="9">'+y.slice(2)+'YTD</text>'}).join('');
+        return '<section class="rounded-lg border border-[#dde5f0] bg-white p-2"><div class="flex items-center justify-between gap-1"><h4 class="text-[11px] font-semibold">'+label+'</h4><span class="rounded-full border px-2 py-0.5 text-[9px] font-bold" style="color:'+growthColor+';border-color:'+growthColor+'">'+growth+'</span></div><svg viewBox="0 0 190 164" class="mt-1 block w-full" role="img" aria-label="'+label+' 2025与2026 YTD 分动力源对比"><line x1="20" y1="137" x2="174" y2="137" stroke="#aab7c8"/>'+bars+'</svg></section>';
+      }).join('');
+      const legend=keys.map(k=>'<span class="inline-flex items-center gap-1 text-[9px] text-[#55667f]"><i class="h-2 w-2 rounded-sm" style="background:'+colors[k]+'"></i>'+k+'</span>').join('');
+      return '<article class="note-card p-3"><div class="flex items-center justify-between gap-2"><h3 class="text-sm font-semibold">LV · YTD '+current+' Production / Export / Domestic*</h3><span class="text-[9px] text-[#8999af]">Jan—'+months[latestPeriod()-1]+' · Mn vehicles</span></div><div class="mt-2 grid grid-cols-3 gap-2">'+charts+'</div><div class="mt-2 flex flex-wrap gap-x-3 gap-y-1">'+legend+'</div><p class="mt-2 text-[9px] leading-4 text-[#8999af]">CAAM Excel · PV scope. Domestic* = Production − Export. xHEV 暂按 PHEV + REEV + 48V 合并；FHEV 单列。</p></article>';
+    }
+    function forecastTable() {
+      const years=[
+        {label:"2024",total:30.166,ICE:16.379,xHEV:5.181,FHEV:0.982,BEV:7.622},
+        {label:"2025",total:33.118,ICE:15.593,xHEV:5.984,FHEV:1.170,BEV:10.370},
+        {label:"2026 FC3",total:31.811,ICE:12.010,xHEV:6.528,FHEV:1.443,BEV:11.829}
+      ];
+      const keys=["ICE","xHEV","FHEV","BEV"],colors={ICE:"#969696",xHEV:"#19b5c5",FHEV:"#b8bbc3",BEV:"#4f9a83"},max=Math.max(...years.map(y=>y.total));
+      const W=680,H=268,baseline=218,barW=82,positions=[120,300,480],scale=150/max;
+      let svg='<svg viewBox="0 0 '+W+' '+H+'" class="block w-full" role="img" aria-label="LV 2024、2025和2026 FC3年度产量预测，按动力源堆叠对比"><line x1="45" y1="'+baseline+'" x2="635" y2="'+baseline+'" stroke="#aab7c8"/>';
+      years.forEach((d,i)=>{let y=baseline;keys.forEach(k=>{const h=d[k]*scale;y-=h;svg+='<rect x="'+positions[i]+'" y="'+y+'" width="'+barW+'" height="'+h+'" fill="'+colors[k]+'"><title>'+d.label+' · '+k+' '+d[k].toFixed(3)+' Mn</title></rect>';if(h>18)svg+='<text x="'+(positions[i]+barW/2)+'" y="'+(y+h/2+4)+'" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">'+Math.round(d[k]/d.total*100)+'%</text>'});svg+='<text x="'+(positions[i]+barW/2)+'" y="'+(baseline-(d.total*scale)-10)+'" text-anchor="middle" fill="#68758a" font-size="14" font-weight="600">'+d.total.toFixed(1)+'</text><text x="'+(positions[i]+barW/2)+'" y="240" text-anchor="middle" fill="#27364b" font-size="13">'+d.label+'</text>'});
+      const changes=[{a:years[0],b:years[1],x:251,text:"+9.8%"},{a:years[1],b:years[2],x:431,text:"-4.0%"}];
+      changes.forEach((c,i)=>{const color=c.text.startsWith('-')?'#c8453a':'#16834a';svg+='<rect x="'+(c.x-31)+'" y="22" width="62" height="25" rx="13" fill="#fff" stroke="#344054" stroke-width="1.5"/><text x="'+c.x+'" y="39" text-anchor="middle" fill="'+color+'" font-size="12" font-weight="700">'+c.text+'</text><path d="M '+(i===0?202:382)+' 35 H '+(c.x-32)+' M '+(c.x+32)+' 35 H '+(i===0?300:480)+'" stroke="#344054" fill="none"/><path d="M '+(i===0?300:480)+' 35 l-4 -7 h8 z" fill="#344054"/>'});
+      svg+='</svg>';
+      const legend=keys.map(k=>'<span class="inline-flex items-center gap-1.5 text-[10px] text-[#55667f]"><i class="h-2.5 w-2.5 rounded-sm" style="background:'+colors[k]+'"></i>'+k+'</span>').join('');
+      return '<article class="note-card overflow-hidden p-4 sm:p-5"><div class="mb-2 flex flex-wrap items-end justify-between gap-3"><div><h3 class="text-sm font-semibold">LV 年度产量预测 · VET FC3</h3><p class="mt-1 text-[10px] text-[#8999af]">2024—2026 · Mn vehicles · 堆叠比例为动力源占比</p></div><span class="mono text-[10px] text-[#8999af]">CAAM/VET forecast</span></div>'+svg+'<div class="flex flex-wrap gap-x-4 gap-y-2">'+legend+'</div><p class="mt-2 text-[10px] leading-5 text-[#8999af]">来源：2026 VET FC3 - 20260920.xlsx，Megatrend；ICE 合并 48V，xHEV 合并 PHEV + REEV。FC1/FC2 版本待补充。</p></article>';
+    }
+    function escapeHTML(value) {
+      return String(value).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+    const OEM_CAAM_SNAPSHOT = {"period":"2026 Jan-Sep","source":"China Auto Database Sales&Pro&Export_CAAM_YTD202609.xlsx","pvTotal":{"Y2025":21213754,"Y2026":19958981},"groups":{"COEM":{"totals":{"Y2025":{"production":14672725,"BEV":5622163,"ICE":9050562,"export":3545632},"Y2026":{"production":14715815,"BEV":6500354,"ICE":8215461,"export":6257665}},"kas":{"BYD":{"Y2025":{"production":3171466,"BEV":1580561,"ICE":1590905,"export":670323},"Y2026":{"production":3087782,"BEV":1638507,"ICE":1449275,"export":1303834}},"Geely":{"Y2025":{"production":2388857,"BEV":856838,"ICE":1532019,"export":377244},"Y2026":{"production":2354324,"BEV":864044,"ICE":1490280,"export":927837}},"Chery":{"Y2025":{"production":1943374,"BEV":206563,"ICE":1736811,"export":929706},"Y2026":{"production":2112573,"BEV":332550,"ICE":1780023,"export":1530573}},"SAIC":{"Y2025":{"production":658417,"BEV":139185,"ICE":519232,"export":396290},"Y2026":{"production":948012,"BEV":367661,"ICE":580351,"export":650652}},"Changan":{"Y2025":{"production":1179604,"BEV":331145,"ICE":848459,"export":241804},"Y2026":{"production":871384,"BEV":407680,"ICE":463704,"export":410029}},"SGMW":{"Y2025":{"production":1039308,"BEV":627651,"ICE":411657,"export":196087},"Y2026":{"production":844477,"BEV":486506,"ICE":357971,"export":286659}},"GWM":{"Y2025":{"production":781621,"BEV":29842,"ICE":751779,"export":288113},"Y2026":{"production":837890,"BEV":39047,"ICE":798843,"export":416326}},"EV-Leapmotor":{"Y2025":{"production":386325,"BEV":309766,"ICE":76559,"export":37772},"Y2026":{"production":676711,"BEV":573073,"ICE":103638,"export":159572}},"GAC":{"Y2025":{"production":436677,"BEV":195028,"ICE":241649,"export":75510},"Y2026":{"production":531283,"BEV":275812,"ICE":255471,"export":154608}},"EV-NIO":{"Y2025":{"production":208198,"BEV":208198,"ICE":0,"export":0},"Y2026":{"production":311063,"BEV":311063,"ICE":0,"export":378}}}},"IOEM":{"totals":{"Y2025":{"production":6541029,"BEV":1016308,"ICE":5524721,"export":623409},"Y2026":{"production":5243166,"BEV":1136182,"ICE":4106984,"export":906328}},"kas":{"VW":{"Y2025":{"production":1903084,"BEV":70373,"ICE":1832711,"export":0},"Y2026":{"production":1237154,"BEV":31638,"ICE":1205516,"export":4835}},"Toyota":{"Y2025":{"production":1142335,"BEV":76321,"ICE":1066014,"export":0},"Y2026":{"production":1005260,"BEV":113014,"ICE":892246,"export":831}},"EV-Tesla":{"Y2025":{"production":602701,"BEV":602701,"ICE":0,"export":173660},"Y2026":{"production":736456,"BEV":736456,"ICE":0,"export":361972}},"BMW":{"Y2025":{"production":470123,"BEV":97941,"ICE":372182,"export":48196},"Y2026":{"production":366714,"BEV":69038,"ICE":297676,"export":45426}},"Nissan":{"Y2025":{"production":433674,"BEV":63503,"ICE":370171,"export":18290},"Y2026":{"production":350485,"BEV":60445,"ICE":290040,"export":21943}},"SGM":{"Y2025":{"production":385080,"BEV":12110,"ICE":372970,"export":26784},"Y2026":{"production":340130,"BEV":6442,"ICE":333688,"export":45580}},"Hyundai":{"Y2025":{"production":340728,"BEV":7098,"ICE":333630,"export":185426},"Y2026":{"production":327689,"BEV":10993,"ICE":316696,"export":192330}},"Benz":{"Y2025":{"production":394868,"BEV":34640,"ICE":360228,"export":10454},"Y2026":{"production":282622,"BEV":41111,"ICE":241511,"export":22067}},"Honda":{"Y2025":{"production":486799,"BEV":14492,"ICE":472307,"export":10939},"Y2026":{"production":247223,"BEV":4277,"ICE":242946,"export":21260}},"Ford":{"Y2025":{"production":234411,"BEV":65,"ICE":234346,"export":123320},"Y2026":{"production":199178,"BEV":67,"ICE":199111,"export":141154}}}}}};
+    const SEGMENT_CAAM_SNAPSHOT = {
+      source: "China Auto Database Sales&Pro&Export_CAAM_YTD202609.xlsx",
+      years: [2025, 2026],
+      periodLabel: "Jan–Sep",
+      segments: [
+        {name:"LCV", production:[2101456,2159965], export:[448304,630133]},
+        {name:"Minivan", production:[302045,221431], export:[39241,56595]},
+        {name:"Full Size", production:[1714665,1854004], export:[47362,123016]},
+        {name:"Mid Large", production:[2476951,2541693], export:[235081,428897]},
+        {name:"Mid Size", production:[6216163,5170199], export:[863859,1380467]},
+        {name:"Compact", production:[7471941,7075806], export:[2077299,3453960]},
+        {name:"Subcompact", production:[2219943,2860736], export:[868266,1652609]},
+        {name:"Micro", production:[812046,235112], export:[37933,68449]}
+      ]
+    };
+    function renderSegmentYtdCharts() {
+      const snapshot=SEGMENT_CAAM_SNAPSHOT;
+      const palette={LCV:'#999fa6',Minivan:'#c6c9ce','Full Size':'#087f6b','Mid Large':'#4f9788','Mid Size':'#86b597',Compact:'#9cc1b7',Subcompact:'#c2d9d1',Micro:'#e0ece7'};
+      const segments=snapshot.segments.map(s=>({...s,domestic:s.production.map((v,i)=>v-s.export[i])}));
+      const sum=(metric,yearIndex)=>segments.reduce((total,s)=>total+s[metric][yearIndex],0);
+      const totals=Object.fromEntries(['production','domestic','export'].map(k=>[k,snapshot.years.map((_,i)=>sum(k,i))]));
+      const max=Math.ceil(Math.max(...totals.production)/5e6)*5e6;
+      const W=420,H=370,baseline=322,plotHeight=250,barWidth=68,barXs=[110,242],scale=plotHeight/max;
+      const thousands=v=>(v/1000).toLocaleString('en-US',{maximumFractionDigits:0});
+      const share=(v,total)=>{const pct=v/total*100;return (pct<1?pct.toFixed(1):Math.round(pct))+'%'};
+      const panel=(metric,title)=>{
+        const [prior,current]=totals[metric],growth=(current/prior-1)*100;
+        const growthText=(growth>=0?'+':'')+growth.toFixed(1)+'%',growthColor=growth<0?'#c8453a':'#16834a';
+        let svg=`<svg viewBox="0 0 ${W} ${H}" class="block w-full" role="img" aria-label="${title}按 Segment 堆叠，左侧 ${snapshot.years[0]} YTD，右侧 ${snapshot.years[1]} YTD"><title>${title} · ${snapshot.periodLabel} · Unit: 1,000 vehicles</title>`;
+        for(let tick=0;tick<=max;tick+=5e6){
+          const y=baseline-tick*scale;
+          svg+=`<line x1="100" y1="${y}" x2="320" y2="${y}" stroke="${tick===0?'#aab7c8':'#e8edf2'}" stroke-width="1" ${tick?'stroke-dasharray="3 5"':''}/>`;
+        }
+        snapshot.years.forEach((year,i)=>{
+          const x=barXs[i],total=totals[metric][i],outside=[];
+          let y=baseline;
+          [...segments].reverse().forEach(segment=>{
+            const value=segment[metric][i],height=value*scale;
+            y-=height;
+            const label=share(value,total)+' · '+thousands(value),fill=palette[segment.name];
+            const labelColor=['Full Size','Mid Large'].includes(segment.name)?'#ffffff':'#203b35';
+            svg+=`<rect x="${x}" y="${y}" width="${barWidth}" height="${height}" fill="${fill}" data-segment="${segment.name}" data-year="${year}" data-value="${value}"><title>${segment.name} · ${year} YTD · ${value.toLocaleString('en-US')} vehicles · ${share(value,total)}</title></rect>`;
+            if(height>=28){
+              svg+=`<text x="${x+barWidth/2}" y="${y+height/2-3}" text-anchor="middle" fill="${labelColor}" font-size="11" font-weight="600">${share(value,total)}<tspan x="${x+barWidth/2}" dy="14">${thousands(value)}</tspan></text>`;
+            }else{
+              outside.push({anchor:y+height/2,label,color:fill});
+            }
+          });
+          // Small segments keep their real height; only their labels move to avoid collisions.
+          outside.sort((a,b)=>a.anchor-b.anchor);
+          outside.forEach((label,j)=>{label.y=Math.max(label.anchor,j?outside[j-1].y+17:74)});
+          if(outside.length){
+            const shift=Math.max(0,outside[outside.length-1].y-(baseline-3));
+            outside.forEach(label=>label.y-=shift);
+          }
+          outside.forEach(label=>{
+            const edge=i===0?x:x+barWidth,knee=edge+(i===0?-6:6),textX=edge+(i===0?-13:13);
+            svg+=`<path d="M ${edge} ${label.anchor} H ${knee} L ${textX+(i===0?3:-3)} ${label.y}" fill="none" stroke="#88998f" stroke-width=".7"/><text x="${textX}" y="${label.y+3.5}" text-anchor="${i===0?'end':'start'}" fill="#43544e" font-size="10">${label.label}</text>`;
+          });
+          svg+=`<text x="${x+barWidth/2}" y="${baseline-total*scale-10}" text-anchor="middle" fill="#27364b" font-size="15" font-weight="700">${thousands(total)}</text><text x="${x+barWidth/2}" y="${baseline+24}" text-anchor="middle" fill="#344054" font-size="13" font-weight="600">${year} YTD</text>`;
+        });
+        svg+='</svg>';
+        return `<article class="w-full min-w-0 rounded-xl border border-[#dde5f0] bg-white p-3" data-segment-metric="${metric}"><div class="flex flex-wrap items-center justify-between gap-2"><h4 class="text-sm font-semibold">${title}</h4><span class="rounded-full border px-2 py-1 text-[10px] font-bold" style="color:${growthColor};border-color:${growthColor}">${growthText} YoY</span></div>${svg}</article>`;
+      };
+      const legend=segments.map(s=>`<span class="inline-flex items-center gap-1.5"><i class="inline-block h-2.5 w-2.5 rounded-sm" style="background:${palette[s.name]}"></i>${s.name}</span>`).join('');
+      return `<section class="note-card overflow-hidden p-3 sm:p-4" id="lvSegmentCharts"><div class="mb-3"><p class="mono text-[9px] uppercase tracking-[.14em] text-[#8999af]">LIGHT VEHICLE MARKET PERFORMANCE</p><h3 class="mt-1 text-base font-semibold">LV Segment Performance · YTD Sep</h3><p class="mt-1 text-[10px] text-[#66758b]">${snapshot.periodLabel} · Unit: 1,000 vehicles · Segment share and volume · Common scale</p></div><div class="mb-3 flex flex-wrap gap-x-4 gap-y-2 text-[10px] text-[#55667f]">${legend}</div><div class="grid grid-cols-3 gap-3" style="grid-template-columns:repeat(3,minmax(0,1fr))">${panel('production','Production · 总产量')}${panel('domestic','Domestic* · 国内量')}${panel('export','Export · 出口')}</div><p class="mt-2 text-[9px] leading-4 text-[#8999af]">Source: ${snapshot.source} · Pro&Sales (Pro.) / Export_by model. Scope: PV + LCV. Domestic* = Production − Export; not domestic sales. Values rounded to nearest thousand.</p></section>`;
+    }
+    function renderOEM() {
+      const groups=OEM_CAAM_SNAPSHOT.groups,fmtMn=x=>(x/1e6).toFixed(3),yoy=(a,b)=>percentText(b,a);
+      const marks={BYD:['BYD','#c62828'],Geely:['GEELY','#1768a8'],Chery:['CHERY','#c73132'],SAIC:['SAIC','#1b5ca9'],Changan:['CHANGAN','#1261a0'],SGMW:['SGMW','#c73532'],GWM:['GWM','#202b45'],'EV-Leapmotor':['LEAP','#171717'],GAC:['GAC','#145a9e'],'EV-NIO':['NIO','#111111'],VW:['VW','#194b8e'],Toyota:['TOYOTA','#d71920'],'EV-Tesla':['T','#cc0000'],BMW:['BMW','#1c69d4'],Nissan:['NISSAN','#666666'],SGM:['GM','#194b8e'],Hyundai:['H','#002c5f'],Benz:['MB','#111111'],Honda:['H','#cc0000'],Ford:['FORD','#003478'],Mazda:['M','#bd1e2d'],Others:['OTH','#718096']};
+      const brandLogo=name=>{const [word,color]=marks[name]||[String(name).slice(0,4).toUpperCase(),'#52647d'];return '<span class="oem-brand-cell"><span class="brand-logo" style="background:'+color+'" aria-hidden="true">'+word+'</span><span>'+name+'</span></span>'};
+      const trend=(a,b)=>'<small class="trend-'+(b<a?'down':'up')+'">'+yoy(a,b)+'</small>';
+      const get=(d,y,k)=>k==="domestic"?d[y].production-d[y].export:d[y][k]||0;
+      const mini=(label,a,b)=>'<div class="rounded-lg border border-[#dde5f0] bg-white p-2"><div class="text-[9px] font-semibold text-[#55667f]">'+label+'</div><div class="mt-1 flex items-baseline justify-between gap-1"><span class="text-xs">'+fmtMn(b)+' Mn</span><span class="rounded-full border px-1.5 py-0.5 text-[9px] font-bold '+(b<a?'border-[#c8453a] text-[#c8453a]':'border-[#16834a] text-[#16834a]')+'">'+yoy(a,b)+'</span></div></div>';
+      const panels=["COEM","IOEM"].map(ci=>{const g=groups[ci],a=g.totals.Y2025,b=g.totals.Y2026,share=b.production/OEM_CAAM_SNAPSHOT.pvTotal.Y2026*100,share0=a.production/OEM_CAAM_SNAPSHOT.pvTotal.Y2025*100,dom0=get(g.totals,"Y2025","domestic"),dom1=get(g.totals,"Y2026","domestic");const summary=mini("Production",a.production,b.production)+mini("Export",a.export,b.export)+mini("Domestic*",dom0,dom1)+mini("BEV",a.BEV,b.BEV)+mini("ICE*",a.ICE,b.ICE);const rows=Object.entries(g.kas).map(([ka,v])=>{const x=v.Y2025,y=v.Y2026,dx=get(v,"Y2025","domestic"),dy=get(v,"Y2026","domestic");return '<tr><td>'+brandLogo(ka)+'</td><td>'+fmtMn(y.production)+' '+trend(x.production,y.production)+'</td><td>'+fmtMn(y.export)+' '+trend(x.export,y.export)+'</td><td>'+fmtMn(dy)+' '+trend(dx,dy)+'</td><td>'+Math.round(y.BEV/y.production*100)+'% '+trend(x.BEV,y.BEV)+'</td><td>'+Math.round(y.ICE/y.production*100)+'% '+trend(x.ICE,y.ICE)+'</td></tr>'}).join('');return '<article class="note-card overflow-hidden p-3 sm:p-4"><div class="flex flex-wrap items-baseline justify-between gap-2"><h3 class="text-sm font-semibold">'+ci+' · PV YTD Sep</h3><span class="text-[10px] text-[#8999af]">M/S '+share.toFixed(1)+'% · YoY '+(share-share0>=0?'+':'')+(share-share0).toFixed(1)+'pp</span></div><div class="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-5">'+summary+'</div><div class="mt-3 overflow-x-auto"><table class="oem-market-table"><thead><tr><th>Top KAs</th><th>Production</th><th>Export</th><th>Domestic*</th><th>BEV share · YoY</th><th>ICE* share · YoY</th></tr></thead><tbody>'+rows+'</tbody></table></div></article>'}).join('');
+      return '<div class="space-y-3"><header class="border-b border-[#dde5f0] pb-2"><p class="mono text-[10px] uppercase tracking-[.16em] text-[#8999af]">OEM MARKET</p><h3 class="mt-1 text-lg font-semibold">COEM / IOEM · 车企产量与出口对比</h3></header>'+panels+'<p class="px-1 text-[9px] leading-4 text-[#8999af]">Source: '+OEM_CAAM_SNAPSHOT.source+' · Pro&Sales (PV, Pro.) and Export_by model. ICE* = ICE + 48V + FHEV + PHEV + REEV; Domestic* = Production − Export. Units: Mn vehicles.</p></div>';
+    }
+    function commentPanel(key) {
+      const years=marketData.years.slice(-2).map(String),prior=years[0],current=years[1],end=latestPeriod(),lastMonth=months[end-1];
+      const title=key==="total"?"China Auto Production":key==="LV"?"LV Production":key==="MHCV"?"MHCV Production":"Passenger Vehicle OEM";
+      let items=[];
+      if (key==="total") {
+        const prod=getYtdValue(marketData,current,"ALL","production"),prevProd=getYtdValue(marketData,prior,"ALL","production");
+        const exp=getYtdValue(marketData,current,"ALL","export"),prevExp=getYtdValue(marketData,prior,"ALL","export");
+        const dom=getYtdValue(marketData,current,"ALL","domestic"),prevDom=getYtdValue(marketData,prior,"ALL","domestic");
+        const lastProd=getMonthlyValue(marketData,current,"ALL","production",lastMonth),prevLastProd=getMonthlyValue(marketData,prior,"ALL","production",lastMonth);
+        const lastExp=getMonthlyValue(marketData,current,"ALL","export",lastMonth),prevLastExp=getMonthlyValue(marketData,prior,"ALL","export",lastMonth);
+        const lastDom=getMonthlyValue(marketData,current,"ALL","domestic",lastMonth),prevLastDom=getMonthlyValue(marketData,prior,"ALL","domestic",lastMonth);
+        const prevMonth=end>1?months[end-2]:null;
+        const mom=(metric)=>prevMonth?percentText(getMonthlyValue(marketData,current,"ALL",metric,lastMonth),getMonthlyValue(marketData,current,"ALL",metric,prevMonth)):"—";
+        let streak=0;for(let i=end-1;i>=0;i--){if(getMonthlyValue(marketData,current,"ALL","export",months[i])>=1000000)streak++;else break;}
+        const exportShare=prod?exp/prod*100:0,prevExportShare=prevProd?prevExp/prevProd*100:0;
+        const exportIncrease=exp-prevExp,domesticLoss=prevDom-dom;
+        const offsetRatio=domesticLoss>0?exportIncrease/domesticLoss*100:0;
+        const millionUnits=value=>(value/1000000).toFixed(2)+"m units";
+        items=[
+          "<strong>Exports are cushioning the production downturn.</strong> YTD exports grew "+percentText(exp,prevExp)+"; their share of total production rose from "+prevExportShare.toFixed(1)+"% to "+exportShare.toFixed(1)+"%."+(streak>=2?" Monthly exports have exceeded 1m units for "+streak+" consecutive months.":""),
+          exportIncrease>0&&domesticLoss>0?"<strong>Export growth has not fully offset the fall in Domestic* output.</strong> Exports added "+millionUnits(exportIncrease)+", offsetting about "+offsetRatio.toFixed(0)+"% of the "+millionUnits(domesticLoss)+" decline in Domestic*; total production was still "+percentText(prod,prevProd)+" YoY.":"<strong>Exports and Domestic* are moving in different directions.</strong> Total production was "+percentText(prod,prevProd)+" YoY YTD.",
+          "<strong>Domestic* improved sequentially, but remains under pressure.</strong> YTD Domestic* was "+percentText(dom,prevDom)+" YoY. In "+lastMonth+", it rose "+mom("domestic")+" MoM but remained "+percentText(lastDom,prevLastDom)+" YoY.",
+          "<strong>The latest monthly rebound has not reversed the year-on-year decline.</strong> Total production in "+lastMonth+" rose "+mom("production")+" MoM and fell "+percentText(lastProd,prevLastProd)+" YoY; YTD production was "+percentText(prod,prevProd)+" YoY."
+        ];
+      } else if (key==="LV") {
+        const p=getYtdValue(marketData,current,"PV","production"),p0=getYtdValue(marketData,prior,"PV","production");
+        const e=getYtdValue(marketData,current,"PV","export"),e0=getYtdValue(marketData,prior,"PV","export");
+        const d=getYtdValue(marketData,current,"PV","domestic"),d0=getYtdValue(marketData,prior,"PV","domestic");
+        items=[
+          "<strong>LV production remains below last year.</strong> YTD production was "+valueMillions(p)+", "+percentText(p,p0)+" YoY.",
+          "<strong>Exports are growing faster than production.</strong> YTD exports were "+percentText(e,e0)+" YoY, while Domestic* output was "+percentText(d,d0)+".",
+          "Domestic* is calculated as LV production minus exports; it is not domestic sales."
+        ];
+      } else if (key==="MHCV") {
+        const p=getYtdValue(marketData,current,"MHCV","production"),p0=getYtdValue(marketData,prior,"MHCV","production");
+        const e=getYtdValue(marketData,current,"MHCV","export"),e0=getYtdValue(marketData,prior,"MHCV","export");
+        const d=getYtdValue(marketData,current,"MHCV","domestic"),d0=getYtdValue(marketData,prior,"MHCV","domestic");
+        const medium=marketData.mhcv?.[current]?.production?.["Medium CV"]||{};
+        const heavyTotal=p-months.slice(0,latestPeriod()).reduce((sum,m)=>sum+(medium[m]||0),0);
+        items=[
+          "<strong>MHCV production YTD is "+percentText(p,p0)+" YoY.</strong> Heavy CV accounts for "+valueMillions(heavyTotal)+" of current YTD production.",
+          "<strong>Exports grew "+percentText(e,e0)+" YoY;</strong> Domestic* output changed "+percentText(d,d0)+" over the same period.",
+          "Domestic* is calculated as Heavy CV plus Medium CV production minus exports. The CAAM workbook does not split this segment by powertrain."
+        ];
+      } else {
+        const totals={};
+        for (const type of ["COEM","IOEM"]) {
+          totals[type]={};
+          for (const y of years) totals[type][y]={total:0,BEV:0,Hybrid:0,ICE:0};
+          for (const [key,ys] of Object.entries(marketData.oem||{})) {
+            if (!key.startsWith(type+"|")) continue;
+            for (const y of years) for (const k of ["BEV","Hybrid","ICE"]) totals[type][y][k]+=(ys[y]?.[k]||0);
+          }
+          for (const y of years) totals[type][y].total=["BEV","Hybrid","ICE"].reduce((s,k)=>s+totals[type][y][k],0);
+        }
+        for (const type of ["COEM","IOEM"]) {
+          const a=totals[type][prior],b=totals[type][current];
+          items.push("<strong>"+type+" production:</strong> "+valueMillions(b.total)+" YTD ("+percentText(b.total,a.total)+" YoY); BEV "+percentText(b.BEV,a.BEV)+", Hybrid "+percentText(b.Hybrid,a.Hybrid)+", ICE "+percentText(b.ICE,a.ICE)+".");
+        }
+        items.push("The production mix is diverging across OEMs; this table reports CAAM production groupings and does not infer the cause of change.");
+      }
+      const source=escapeHTML(marketData.fileName||"China Auto Database Sales&Pro&Export_CAAM_YTD202609.xlsx");
+      let html='<div class="flex items-center justify-between"><span class="mono text-[10px] font-semibold uppercase tracking-[.18em] text-[#8999af]">COMMENTS</span><span class="mono text-[10px] text-[#8999af]">'+(key==="total"?"OVERALL":key.toUpperCase())+'</span></div><h3 class="mt-3 text-lg font-semibold">'+title+'</h3><p class="mt-1 text-[11px] text-[#8999af]">'+current+" YTD Jan—"+lastMonth+'</p>';
+      items.forEach((item,i)=>{html+='<div class="market-comment mt-5"><span class="mono text-[10px] text-[#0a4da6]">0'+(i+1)+'</span><p class="mt-2 text-xs leading-6 text-[#55667f]">'+item+'</p></div>';});
+      const sourceNote="Domestic* = production minus exports; it is an output allocation measure, not domestic sales. KPI source priority: monthly PPT first, same-month CAAM sources for missing items.";
+      html+='<div class="mt-6 border-t border-dashed border-[#9fb3d1] pt-4 text-[10px] leading-5 text-[#8999af]">Source: '+source+'<br>'+sourceNote+'</div>';
+      return html;
+    }
+    function renderAutoOverview() {
+      const years=marketData.years.slice(-2).map(String), end=latestPeriod(), chartMonths=months.slice(0,end);
+      const metrics=[["production","Production"],["export","Export"],["domestic","Domestic*"]];
+      const current=years[1],prior=years[0];
+      const ytd=(year,metric)=>chartMonths.reduce((sum,month)=>sum+getMonthlyValue(marketData,year,"ALL",metric,month),0);
+      const ytdProduction=ytd(current,"production"), ytdProductionPrev=ytd(prior,"production"), ytdChange=ytdProductionPrev?(ytdProduction/ytdProductionPrev-1)*100:0;
+      const fmtMn=value=>(value/1000000).toFixed(1);
+      const panelWidth=document.getElementById("marketPanel")?.clientWidth||1120;
+      const W=Math.max(320,Math.min(1120,panelWidth-32)),compact=W<520,left=compact?66:100,right=compact?8:24,top=70,rowH=112,plotW=W-left-right,step=plotW/chartMonths.length,barW=Math.min(compact?8:28,step*.24),gap=compact?3:5;
+      const labelFont=compact?9:13,valueFont=compact?8:10,yoyFont=compact?10:12,monthFont=compact?9:11;
+      let svg=`<svg viewBox="0 0 ${W} 430" class="block w-full" role="img" aria-label="中国汽车总体市场2025与2026年逐月产量、出口和国内产量对比及同比"><title>中国汽车总体市场月度产量、出口和国内量同比</title>`;
+      metrics.forEach(([metric,label],ri)=>{
+        const y0=top+ri*rowH,baseline=y0+77;
+        let max=1;
+        chartMonths.forEach(month=>years.forEach(year=>{max=Math.max(max,getMonthlyValue(marketData,year,"ALL",metric,month))}));
+        chartMonths.forEach((month,mi)=>{
+          const cx=left+step*(mi+.5), values=years.map(year=>getMonthlyValue(marketData,year,"ALL",metric,month));
+          const change=values[0]?((values[1]/values[0]-1)*100):0;
+          const roundedChange=Math.round(change),changeText=(roundedChange>0?"+":"")+roundedChange+"%",changeColor=roundedChange<0?"#d52626":"#16834a";
+          const markerY=y0+1;
+          svg+=`<text x="${cx}" y="${markerY+12}" text-anchor="middle" fill="${changeColor}" font-size="${yoyFont}" font-weight="700">${changeText}</text>`;
+          years.forEach((year,yi)=>{
+            const value=values[yi], height=value/max*40, x=cx+(yi===0?-barW-gap/2:gap/2), y=baseline-height, fill=yi===0?"#a8a8a8":"#4f9a83";
+            svg+=`<rect x="${x}" y="${y}" width="${barW}" height="${height}" rx="2" fill="${fill}"><title>${month} ${year} ${label}: ${fmtMn(value)} Mn</title></rect>`;
+            if(!compact||yi===1) svg+=`<text x="${x+barW/2}" y="${y-4}" text-anchor="middle" fill="#68758a" font-size="${valueFont}">${fmtMn(value)}</text>`;
+          });
+          svg+=`<text x="${cx}" y="${baseline+19}" text-anchor="middle" fill="#27364b" font-size="${monthFont}">${monthLabels[mi]}</text>`;
+        });
+        svg+=`<text x="${left-14}" y="${y0+47}" text-anchor="end" fill="#26364d" font-size="${labelFont}" font-weight="700">${label}</text><line x1="${left}" y1="${baseline}" x2="${W-right}" y2="${baseline}" stroke="#aab7c8" stroke-width="1"/>`;
+      });
+      svg+=`<rect x="${left}" y="414" width="11" height="11" fill="#a8a8a8"/><text x="${left+16}" y="424" fill="#68758a" font-size="10">${prior}</text><rect x="${left+75}" y="414" width="11" height="11" fill="#4f9a83"/><text x="${left+91}" y="424" fill="#68758a" font-size="10">${current}</text><text x="${W-right}" y="424" text-anchor="end" fill="#8999af" font-size="10">月度数量：Mn vehicles · 每月上方为 YoY</text></svg>`;
+      const ytdColor=ytdChange<0?"#d52626":"#16834a",ytdText=(ytdChange>0?"+":"")+ytdChange.toFixed(1)+"%";
+      return renderKpiBoard("OVERALL")+`<article class="note-card overflow-hidden p-4 sm:p-6"><div class="mb-3 flex flex-wrap items-end justify-between gap-3"><div><p class="mono text-[10px] font-semibold uppercase tracking-[.16em] text-[#8999af]">OVERALL AUTO MARKET</p><h3 class="mt-1 text-lg font-semibold">Auto YTD${current}${String(end).padStart(2,"0")} <strong class="ml-2 font-semibold text-[#4f9a83]">${fmtMn(ytdProduction)} Mn</strong> <strong style="color:${ytdColor}" class="ml-1 font-semibold">${ytdText} YoY</strong></h3></div><span class="mono text-[10px] text-[#8999af]">左：${prior} · 右：${current}</span></div><div class="w-full">${svg}</div><p class="mt-2 text-[10px] leading-5 text-[#8999af]">Domestic* = Production − Export；产量减出口的计算值，不是国内销量。NEV / Non-NEV 堆叠暂不展示。来源：China Auto Database Sales&Pro&Export_CAAM_YTD${current}${String(end).padStart(2,"0")}.xlsx</p></article>`;
+    }
+    renderMonthly = function(segment) {
+      if(segment==="ALL") return renderAutoOverview();
+      if(segment==="PV") return renderKpiBoard("LV")+fuelProductionYtdCard();
+      const years=marketData.years.slice(-2).map(String),end=latestPeriod(),periodMonths=months.slice(0,end);
+      const label="MHCV（Heavy CV + Medium CV）";
+      const panels=[["production","产量"],["export","出口"],["domestic","国内量（计算值）"]];
+      const kpi=renderKpiBoard("MHCV");
+      return kpi+panels.map(([metric,title])=>{
+        const values={};
+        periodMonths.forEach(m=>{
+          values[m]={};
+          years.forEach(y=>{values[m][y]=[getMonthlyValue(marketData,y,segment,metric,m)];});
+        });
+        return makeSvgChart(label+" · 月度"+title,periodMonths,years,values,[title],[colors.BEV],"辆");
+      }).join("");
+    };
+    renderMarket = function(key="total") {
+      const panel=document.getElementById("marketPanel");
+      const comments=document.getElementById("marketComments");
+      panel.parentElement.classList.toggle("comments-below",key==="LV");
+      if(key==="LV") panel.innerHTML=renderMonthly("PV")+renderSegmentYtdCharts()+forecastTable();
+      else if(key==="MHCV") panel.innerHTML=renderMonthly("MHCV");
+      else if(key==="oem") panel.innerHTML=renderKpiBoard("OEM")+renderOEM()+renderOEMLegacy();
+      else panel.innerHTML=renderMonthly("ALL");
+      comments.innerHTML=commentPanel(key);
+      const years=marketData.years.slice(-2).map(String),end=latestPeriod(),last=months[end-1];
+      document.getElementById("marketPeriod").textContent="CAAM · "+years[0]+" / "+years[1]+" · YTD Jan—"+last+" · 产量口径 · 单位：辆";
+    };
+    function calculateMHCV(file, years) {
+      return file.arrayBuffer().then(buffer=>{
+        const wb=XLSX.read(buffer,{type:"array"});
+        const readRows=name=>{
+          const ws=wb.Sheets[name];
+          if(!ws) throw new Error("缺少工作表："+name);
+          return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
+        };
+        const yearsWanted=years.map(String);
+        const out={};
+        yearsWanted.forEach(y=>{
+          out[y]={production:{"Heavy CV":{},"Medium CV":{}},export:{"Heavy CV":{},"Medium CV":{}}};
+          for(const m of months) for(const kind of ["production","export"]) for(const wt of ["Heavy CV","Medium CV"]) out[y][kind][wt][m]=0;
+        });
+        const pro=readRows("Pro&Sales");
+        const ph=Object.fromEntries(pro[0].map((v,i)=>[String(v??"").replace(/\s+/g," ").trim(),i]));
+        for(const field of ["C_Pro./Sales","C_PV/CV","Weight","C_Year"]) if(ph[field]===undefined) throw new Error("Pro&Sales 缺少字段："+field);
+        for(const m of months) if(ph[m]===undefined) throw new Error("Pro&Sales 缺少月份："+m);
+        for(const r of pro.slice(1)){
+          const y=String(r[ph["C_Year"]]??"").replace(/\D/g,"");
+          const wt=r[ph.Weight];
+          if(!yearsWanted.includes(y)||r[ph["C_Pro./Sales"]]!=="Pro."||r[ph["C_PV/CV"]]!=="CV"||!["Heavy CV","Medium CV"].includes(wt)) continue;
+          for(const m of months) out[y].production[wt][m]+=Number(r[ph[m]])||0;
+        }
+        const exp=readRows("Export_by model");
+        const eh=Object.fromEntries(exp[0].map((v,i)=>[String(v??"").replace(/\s+/g," ").trim(),i]));
+        for(const field of ["C_Year","Weight"]) if(eh[field]===undefined) throw new Error("Export_by model 缺少字段："+field);
+        for(const m of months) if(eh[m]===undefined) throw new Error("Export_by model 缺少月份："+m);
+        for(const r of exp.slice(1)){
+          const y=String(r[eh["C_Year"]]??"").replace(/\D/g,""),wt=r[eh.Weight];
+          if(!yearsWanted.includes(y)||!["Heavy CV","Medium CV"].includes(wt)) continue;
+          for(const m of months) out[y].export[wt][m]+=Number(r[eh[m]])||0;
+        }
+        return out;
+      });
+    }
+    function calculateExportsByModel(file, years) {
+      return file.arrayBuffer().then(buffer=>{
+        const wb=XLSX.read(buffer,{type:"array"}), ws=wb.Sheets["Export_by model"];
+        if(!ws) throw new Error("缺少工作表：Export_by model");
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});
+        const headers=rows[0].map(v=>String(v??"").replace(/\s+/g," ").trim()), ix=Object.fromEntries(headers.map((h,i)=>[h,i]));
+        for(const field of ["C_Year","C_PV/CV"]) if(ix[field]===undefined) throw new Error("Export_by model 缺少字段："+field);
+        for(const m of months) if(ix[m]===undefined) throw new Error("Export_by model 缺少月份："+m);
+        const yearsWanted=years.map(String), out={};
+        for(const year of yearsWanted) out[year]={PV:Object.fromEntries(months.map(m=>[m,0])),CV:Object.fromEntries(months.map(m=>[m,0]))};
+        for(const r of rows.slice(1)){
+          const year=String(r[ix["C_Year"]]??"").replace(/\D/g,""), seg=r[ix["C_PV/CV"]];
+          if(!yearsWanted.includes(year)||!out[year][seg]) continue;
+          for(const m of months) out[year][seg][m]+=Number(r[ix[m]])||0;
+        }
+        return out;
+      });
+    }
+    const baseWorkbookParser=parseWorkbook;
+    parseWorkbook=async function(file) {
+      const data=await baseWorkbookParser(file);
+      data.export=await calculateExportsByModel(file,data.years);
+      data.mhcv=await calculateMHCV(file,data.years);
+      data.fileName=file.name;
+      return addHeavyMediumTotals(data);
+    };
+    const marketPanel=document.getElementById("marketPanel");
+    renderProductCompetition = () => '<section class="note-card p-5"><h2 class="text-lg font-semibold">产品竞争态势</h2><a href="#marketDataView" data-open-oem class="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#bdd2ed] bg-[#eaf2fc] px-4 py-3 text-sm font-semibold text-[#0a4da6]">车企产量与出口对比 · 市场数据 / OEM →</a></section>';
+    renderMarket(document.querySelector("#marketTabs button.active")?.dataset.market||"total");
+    if(location.hash==='#marketDataView')showView('market');else if(location.hash==='#productAnalysisView')showView('product');else if(location.hash==='#productCompetitionView')showView('competition');else if(location.hash==='#newsView')showView('news');
+  })();
+</script>
+
+  <script>
+    (()=>{
+      const hero=document.getElementById('hero'),shell=document.getElementById('dashboardShell');
+      function showWelcome(){shell.classList.add('dashboard-hidden');hero.hidden=false;document.body.classList.add('welcome-open');document.body.classList.remove('dashboard-open');history.replaceState(null,'',location.pathname+location.search+'#hero')}
+      function enterDashboard(target='news'){hero.hidden=true;shell.classList.remove('dashboard-hidden');document.body.classList.remove('welcome-open');document.body.classList.add('dashboard-open');document.getElementById(target==='market'?'navMarketData':'navNews')?.click()}
+      document.querySelectorAll('[data-welcome-home]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showWelcome()}));
+      document.querySelectorAll('[data-enter-market]').forEach(a=>a.addEventListener('click',()=>enterDashboard('market')));
+      document.querySelectorAll('[data-enter-news],#exploreNow').forEach(a=>a.addEventListener('click',()=>enterDashboard('news')));
+      document.getElementById('returnWelcome').addEventListener('click',showWelcome);
+    })();
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { mergeVertices, mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+    import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+    const MODEL_URL='https://motionsites.org/assets/prompt-media/fa96096e78c8153a70d2.glb';
+    const canvas=document.getElementById('scene');
+    const loaderEl=document.getElementById('loader');
+    const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+    renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    const camera=new THREE.PerspectiveCamera(30,1,.1,100);camera.position.set(0,0,10);camera.lookAt(0,0,0);
+    const scene=new THREE.Scene(), pivot=new THREE.Group(), spinner=new THREE.Group();scene.add(pivot);pivot.add(spinner);
+    const bgScene=new THREE.Scene(), bgCamera=new THREE.OrthographicCamera(-1,1,1,-1,0,2);bgCamera.position.z=1;
+    const headlineCanvas=document.createElement('canvas'),ctx=headlineCanvas.getContext('2d');
+    const headlineTexture=new THREE.CanvasTexture(headlineCanvas);headlineTexture.colorSpace=THREE.SRGBColorSpace;headlineTexture.minFilter=THREE.LinearFilter;headlineTexture.magFilter=THREE.LinearFilter;headlineTexture.generateMipmaps=false;
+    const bgMaterial=new THREE.ShaderMaterial({uniforms:{uTex:{value:headlineTexture}},transparent:true,vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}',fragmentShader:'uniform sampler2D uTex; varying vec2 vUv; void main(){gl_FragColor=texture2D(uTex,vUv);\n#include <colorspace_fragment>\n}',depthTest:false,depthWrite:false});
+    const bgQuad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),bgMaterial);bgQuad.frustumCulled=false;bgScene.add(bgQuad);
+    const renderTargetOptions={type:THREE.HalfFloatType,depthBuffer:true,stencilBuffer:false};
+    let rtBack=new THREE.WebGLRenderTarget(1,1,renderTargetOptions),rtFront=new THREE.WebGLRenderTarget(1,1,renderTargetOptions);
+    const uniforms=()=>({uTexture:{value:rtBack.texture},uResolution:{value:new THREE.Vector2(1,1)},uIorR:{value:1.15},uIorY:{value:1.16},uIorG:{value:1.18},uIorC:{value:1.22},uIorB:{value:1.22},uIorP:{value:1.22},uRefractPower:{value:.30},uChromatic:{value:.12},uSaturation:{value:.72},uShininess:{value:90},uDiffuseness:{value:.02},uFresnelPower:{value:5},uLight:{value:new THREE.Vector3(-1,1,1)},uBackside:{value:0}});
+    const vertexShader=`
+      varying vec3 vNormal; varying vec3 vEye;
+      void main(){vec4 worldPos=modelMatrix*vec4(position,1.0);vec4 mvPos=viewMatrix*worldPos;gl_Position=projectionMatrix*mvPos;vNormal=normalize(normalMatrix*normal);vEye=normalize(mvPos.xyz);}
+    `;
+    const fragmentShader=`
+      uniform sampler2D uTexture; uniform vec2 uResolution;
+      uniform float uIorR,uIorY,uIorG,uIorC,uIorB,uIorP,uRefractPower,uChromatic,uSaturation,uShininess,uDiffuseness,uFresnelPower,uBackside;
+      uniform vec3 uLight; varying vec3 vNormal; varying vec3 vEye;
+      float specularTerm(vec3 n,vec3 eye,vec3 light,float shine,float diffuse){vec3 halfVec=normalize(light-eye);return pow(max(dot(n,halfVec),0.0),shine)+max(0.0,dot(n,light))*diffuse;}
+      void main(){vec2 uv=gl_FragCoord.xy/uResolution;vec3 n=normalize(vNormal);if(uBackside>.5)n=-n;vec3 eye=normalize(vEye);vec3 color=vec3(0.0);
+        for(int i=0;i<16;i++){float slide=float(i)/16.0*.045;vec3 rR=refract(eye,n,1.0/uIorR);vec3 rY=refract(eye,n,1.0/uIorY);vec3 rG=refract(eye,n,1.0/uIorG);vec3 rC=refract(eye,n,1.0/uIorC);vec3 rB=refract(eye,n,1.0/uIorB);vec3 rP=refract(eye,n,1.0/uIorP);
+          vec3 tR=texture2D(uTexture,uv+rR.xy*(uRefractPower+slide*1.0)*uChromatic).rgb;vec3 tY=texture2D(uTexture,uv+rY.xy*(uRefractPower+slide*1.0)*uChromatic).rgb;vec3 tG=texture2D(uTexture,uv+rG.xy*(uRefractPower+slide*2.0)*uChromatic).rgb;vec3 tC=texture2D(uTexture,uv+rC.xy*(uRefractPower+slide*2.5)*uChromatic).rgb;vec3 tB=texture2D(uTexture,uv+rB.xy*(uRefractPower+slide*3.0)*uChromatic).rgb;vec3 tP=texture2D(uTexture,uv+rP.xy*(uRefractPower+slide*1.0)*uChromatic).rgb;
+          float red=tR.r*.5;float yellow=(tY.r*2.0+tY.g*2.0-tY.b)/6.0;float green=tG.g*.5;float cyan=(tC.g*2.0+tC.b*2.0-tC.r)/6.0;float blue=tB.b*.5;float purple=(tP.b*2.0+tP.r*2.0-tP.g)/6.0;float R=red+(2.0*purple+2.0*yellow-cyan)/3.0;float G=green+(2.0*yellow+2.0*cyan-purple)/3.0;float B=blue+(2.0*cyan+2.0*purple-yellow)/3.0;color+=vec3(R,G,B);}
+        color/=16.0;float luma=dot(color,vec3(.2125,.7154,.0721));color=mix(vec3(luma),color,uSaturation);float sceneAlpha=texture2D(uTexture,uv).a;float refractionMask=smoothstep(.015,.28,max(luma,sceneAlpha));vec3 blueGlass=mix(vec3(.19,.42,.76),vec3(.025,.12,.30),clamp(uv.y,0.0,1.0));color=mix(blueGlass,color,max(.2,refractionMask));vec3 light=normalize(-uLight);float spec=specularTerm(n,eye,light,uShininess,uDiffuseness)+.6*specularTerm(n,eye,normalize(vec3(1.0,1.0,-1.0)),uShininess*.6,uDiffuseness*.5);float fresnel=pow(1.0+dot(eye,n),uFresnelPower);color=mix(color,vec3(.84,.93,1.0),fresnel*(uBackside>.5?.22:.48));color+=vec3(spec*(uBackside>.5?.22:.55));float glassAlpha=clamp((uBackside>.5?.20:.30)+fresnel*(uBackside>.5?.24:.40)+min(spec,.4)*.12,.20,.78);gl_FragColor=vec4(color,glassAlpha);\n#include <colorspace_fragment>\n}
+    `;
+    const backUniforms=uniforms(),frontUniforms=uniforms();backUniforms.uRefractPower.value=.22;backUniforms.uBackside.value=1;
+    const backMaterial=new THREE.ShaderMaterial({uniforms:backUniforms,vertexShader,fragmentShader,side:THREE.BackSide,transparent:true,depthWrite:false});
+    const frontMaterial=new THREE.ShaderMaterial({uniforms:frontUniforms,vertexShader,fragmentShader,side:THREE.FrontSide,transparent:true,depthWrite:false});
+    let cube=null,velocityX=0,velocityY=0,lastTime=0,idleAt=performance.now(),rotationRemaining=0,dragging=false,lastPointer=null;
+    spinner.rotation.set(-.42,.62,.18);
+
+    function redrawHeadline(){const w=window.innerWidth,h=window.innerHeight,dpr=Math.min(window.devicePixelRatio||1,2),mobile=w<768||w/h<1;headlineCanvas.width=Math.max(1,Math.round(w*dpr));headlineCanvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='alphabetic';let fs=Math.min(h*.21,w*(mobile?.21:.118));ctx.font=`500 ${fs}px 'Funnel Display', sans-serif`;const lines=['China Atuo','Market Monthly','Update'];const maxW=Math.max(...lines.map(t=>ctx.measureText(t).width));const limit=w*(mobile?.9:.5);if(maxW>limit){fs*=limit/maxW;ctx.font=`500 ${fs}px 'Funnel Display', sans-serif`}ctx.fillStyle='#fff';const cx=w*(mobile?.5:.505),cy=h*(mobile?.45:.468),cap=fs*.7,gap=fs*1.07;lines.forEach((line,i)=>ctx.fillText(line,cx,cy+cap/2+(i-1)*gap));headlineTexture.needsUpdate=true}
+    function layout(){const w=window.innerWidth,h=window.innerHeight,dpr=Math.min(window.devicePixelRatio||1,2),mobile=w<768||w/h<1;renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const rw=Math.max(1,Math.round(w*dpr)),rh=Math.max(1,Math.round(h*dpr));rtBack.setSize(rw,rh);rtFront.setSize(rw,rh);frontUniforms.uResolution.value.set(rw,rh);backUniforms.uResolution.value.set(rw,rh);const visH=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*10,visW=visH*w/h,sx=mobile?.5:.517,sy=mobile?.45:.488,px=Math.min(h*.44,w*(mobile?.45:.29));pivot.position.set((sx-.5)*visW,(.5-sy)*visH,0);pivot.scale.setScalar((px/h)*visH);redrawHeadline()}
+    function addCube(geometry){geometry.computeBoundingBox();const box=geometry.boundingBox,center=new THREE.Vector3();box.getCenter(center);geometry.translate(-center.x,-center.y,-center.z);geometry.computeBoundingBox();const size=new THREE.Vector3();geometry.boundingBox.getSize(size);const scale=1/Math.max(size.x,size.y,size.z);geometry.scale(scale,scale,scale);geometry.computeVertexNormals();cube=new THREE.Mesh(geometry,frontMaterial);cube.frustumCulled=false;spinner.add(cube);loaderEl.classList.add('done')}
+    function fallbackCube(){if(cube)return;addCube(new RoundedBoxGeometry(1,1,1,8,.12))}
+    new GLTFLoader().load(MODEL_URL,gltf=>{gltf.scene.updateMatrixWorld(true);const geos=[];gltf.scene.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();for(const a of Object.keys(g.attributes))if(a!=='position')g.deleteAttribute(a);g.clearGroups();g.morphAttributes={};const merged=mergeVertices(g,1e-4);merged.applyMatrix4(o.matrixWorld);merged.computeVertexNormals();geos.push(merged)});try{const combined=mergeGeometries(geos,false);if(!combined)throw new Error('Could not combine model geometry');addCube(combined)}catch{fallbackCube()}},undefined,()=>fallbackCube());
+    window.setTimeout(fallbackCube,9000);
+
+    function render(now){requestAnimationFrame(render);const dt=Math.min(.05,Math.max(0,(now-lastTime)/1000||1/60));lastTime=now;if(cube&&!dragging){if(Math.abs(rotationRemaining)>.0005){const step=rotationRemaining*Math.min(1,.09*dt*60);spinner.rotateY(step);rotationRemaining-=step;velocityY=0}else{const decay=Math.pow(.94,dt*60);spinner.rotateY(velocityY*dt*60);spinner.rotateX(velocityX*dt*60);velocityX*=decay;velocityY*=decay;const idle=Math.min(1,Math.max(0,(now-idleAt-600)/1000));if(!matchMedia('(prefers-reduced-motion: reduce)').matches){spinner.rotateY(.0035*dt*60*idle);spinner.rotateX(.0012*dt*60*idle)}}}
+      renderer.setRenderTarget(rtBack);renderer.autoClear=true;renderer.render(bgScene,bgCamera);backUniforms.uTexture.value=rtBack.texture;renderer.setRenderTarget(rtFront);renderer.autoClear=true;renderer.render(bgScene,bgCamera);if(cube){renderer.autoClear=false;cube.material=backMaterial;renderer.render(scene,camera);cube.material=frontMaterial}frontUniforms.uTexture.value=rtFront.texture;renderer.setRenderTarget(null);renderer.autoClear=true;renderer.render(bgScene,bgCamera);if(cube){renderer.clearDepth();renderer.autoClear=false;renderer.render(scene,camera)}renderer.autoClear=true;renderer.setRenderTarget(null)}
+    const ready=Promise.all([document.fonts.load('500 100px Funnel Display'),document.fonts.ready]);Promise.race([ready,new Promise(r=>setTimeout(r,2500))]).then(()=>{layout();requestAnimationFrame(render)});
+    window.addEventListener('resize',layout);document.fonts.addEventListener?.('loadingdone',()=>{redrawHeadline()});
+    canvas.addEventListener('pointerdown',e=>{dragging=true;lastPointer={x:e.clientX,y:e.clientY,time:performance.now()};velocityX=velocityY=0;rotationRemaining=0;canvas.classList.add('dragging');canvas.setPointerCapture(e.pointerId)});
+    canvas.addEventListener('pointermove',e=>{if(!dragging||!lastPointer)return;const now=performance.now(),dx=e.clientX-lastPointer.x,dy=e.clientY-lastPointer.y,frame=Math.max(1,(now-lastPointer.time)/16.67);const qY=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),dx*.008),qX=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),dy*.008);spinner.quaternion.premultiply(qY);spinner.quaternion.premultiply(qX);velocityY=dx*.008/frame;velocityX=dy*.008/frame;lastPointer={x:e.clientX,y:e.clientY,time:now}});
+    const stopDrag=()=>{if(!dragging)return;dragging=false;lastPointer=null;canvas.classList.remove('dragging');idleAt=performance.now()};canvas.addEventListener('pointerup',stopDrag);canvas.addEventListener('pointercancel',stopDrag);
+    document.getElementById('prev').addEventListener('click',()=>{rotationRemaining-=Math.PI/2;velocityX=velocityY=0});document.getElementById('next').addEventListener('click',()=>{rotationRemaining+=Math.PI/2;velocityX=velocityY=0});document.querySelectorAll('.welcome-dot').forEach(d=>d.addEventListener('click',()=>{document.querySelectorAll('.welcome-dot').forEach(x=>x.classList.toggle('active',x===d))}));
+
+  </script>
+  <script>
+    (()=>{
+      const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const cover=document.getElementById('introCover');
+      if(reduceMotion){cover?.remove()}else{
+        requestAnimationFrame(()=>document.body.classList.add('motion-started'));
+        window.setTimeout(()=>cover?.classList.add('is-leaving'),820);
+        window.setTimeout(()=>cover?.remove(),1550);
+      }
+      const revealSelector='.news-card,.note-card,.product-card,#newsHero h1,#marketDataView > div:first-child,#productAnalysisView > div:first-child,#dashboardShell footer > div';
+      let revealObserver=null;
+      if('IntersectionObserver' in window&&!reduceMotion){
+        revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+          if(entry.isIntersecting){entry.target.classList.add('is-visible');revealObserver.unobserve(entry.target)}
+        }),{threshold:.08,rootMargin:'0px 0px -32px 0px'});
+      }
+      const observeReveal=node=>{
+        if(!(node instanceof Element))return;
+        if(node.matches(revealSelector)){
+          node.classList.add('scroll-reveal');
+          if(reduceMotion||!revealObserver)node.classList.add('is-visible');
+          else revealObserver.observe(node);
+        }
+        node.querySelectorAll?.(revealSelector).forEach(observeReveal);
+      };
+      document.querySelectorAll(revealSelector).forEach(observeReveal);
+      new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(observeReveal))).observe(document.body,{childList:true,subtree:true});
+      document.addEventListener('click',event=>{
+        const nav=event.target.closest('#navNews,#navMarketData,#navProductAnalysis,#navProductCompetition');
+        if(!nav)return;
+        const section=nav.id==='navMarketData'?document.getElementById('marketDataView'):nav.id==='navProductAnalysis'?document.getElementById('productAnalysisView'):nav.id==='navProductCompetition'?document.getElementById('productCompetitionView'):document.getElementById('newsHero');
+        section?.classList.remove('view-arrive');
+        requestAnimationFrame(()=>section?.classList.add('view-arrive'));
+        window.setTimeout(()=>section?.classList.remove('view-arrive'),700);
+      });
+      if(!reduceMotion&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+        const trail=document.createElement('div');trail.className='cursor-trail';trail.setAttribute('aria-hidden','true');
+        for(let i=0;i<5;i++)trail.appendChild(document.createElement('i'));
+        document.body.appendChild(trail);
+        const dots=[...trail.children].map(()=>({x:innerWidth/2,y:innerHeight/2}));let target={x:dots[0].x,y:dots[0].y};
+        addEventListener('pointermove',event=>{target={x:event.clientX,y:event.clientY}},{passive:true});
+        const follow=()=>{let x=target.x,y=target.y;dots.forEach((dot,index)=>{const ease=index===0?0.32:0.2;dot.x+=(x-dot.x)*ease;dot.y+=(y-dot.y)*ease;trail.children[index].style.transform=`translate3d(${dot.x}px,${dot.y}px,0) translate(-50%,-50%)`;x=dot.x;y=dot.y});requestAnimationFrame(follow)};
+        requestAnimationFrame(follow);
+      }
+    })();
+  </script>
+</body>
+</html>
